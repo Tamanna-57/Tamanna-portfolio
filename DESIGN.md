@@ -17,12 +17,13 @@ The locked system, approved by Tamanna on 2026-12-19. It wins over every skill's
   --color-ink: oklch(21.5% .011 81);  --color-ink-2: oklch(38.9% .018 81);  --color-muted: oklch(52% .022 83);
   --color-pencil: oklch(82.9% .028 86);  --color-rule: oklch(88% .023 87);
   --color-accent: oklch(77.6% .159 74);  --color-accent-wash: oklch(88% .095 82);
-  --color-accent-ink: oklch(53.9% .118 68);  --color-focus: oklch(60.6% .136 65);
+  --color-accent-ink: oklch(21.5% .011 81);   /* ink on marigold, 8.4:1 */
+  --color-accent-text: oklch(53.9% .118 68);  --color-focus: oklch(60.6% .136 65);
   --font-display: "Archivo";  --font-body: "Archivo";   /* one family */
   --stroke: 1.5px;  --radius-card: 14px;  --radius-media: 10px;  --radius-pill: 999px;  --shadow-card: none;
 }
 ```
-- **Marigold is never text.** It only marks something lit or real: lit windows, the active nav stop, the specs glint, and the highlighter wash behind a real figure. Accent as text uses `--color-accent-ink`.
+- **Marigold is never text.** It only marks something lit or real: lit windows, the active nav stop, the specs glint, and the highlighter wash behind a real figure. Marigold as text on paper uses `--color-accent-text` (4.89:1); text on a marigold fill uses `--color-accent-ink`.
 - **Ink 2 on wells.** On `--color-paper-3`, secondary text uses `--color-ink-2`, because muted is only 4.36:1 there.
 
 ## Type (Archivo variable: weight 100–900, width 62–125%)
@@ -77,6 +78,8 @@ The locked system, approved by Tamanna on 2026-12-19. It wins over every skill's
 - **80 (drawn illustration):** the mascot and city are the user's signature.
 - **81 (empty picture):** the user asked for labelled slots for pictures not given.
 - **38iii (accented phrase):** the muted second headline line, hero only.
+- **68 (empty slots):** four labelled project slots in the index, by the user's rule.
+- **39b (control height):** inline toggletip figure buttons inside sentences, each with a 46px hit area.
 - **Parallax:** pinned by the user's brief.
 - **Impeccable `cream-palette`:** the cream is brief-pinned.
 

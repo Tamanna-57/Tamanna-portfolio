@@ -63,7 +63,8 @@
   --color-rule: oklch(88% 0.023 87);        /* #DED7C7 hairlines */
   --color-accent: oklch(77.6% 0.159 74);    /* #F2A41C marigold: lit windows, active stop, specs glint */
   --color-accent-wash: oklch(88% 0.095 82); /* #F7D28E highlighter behind real figures; ink on it 12.2:1 */
-  --color-accent-ink: oklch(53.9% 0.118 68);/* #9A5F00 accent as text 4.89:1 */
+  --color-accent-ink: oklch(21.5% 0.011 81);/* ink on a marigold fill: 8.4:1 */
+  --color-accent-text: oklch(53.9% 0.118 68);/* #9A5F00 marigold as text on paper: 4.89:1 */
   --color-focus: oklch(60.6% 0.136 65);     /* #B86E00 ring 3.72:1 on paper, 4.4:1 on ink */
   --color-line-near: var(--color-ink);
   --color-line-mid: var(--color-muted);

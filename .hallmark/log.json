@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "street-then-ledger",
+  "theme": "custom",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "headline left, full-bleed three-layer street with mascot",
+  "nav": "route line (A) or contents pill (B)",
+  "footer": "one line",
+  "imagery": "screenshots 1 + 5 labelled slots + drawn street (waived)",
+  "photos": 0,
+  "entry": "none yet (Step 5)",
+  "fingerprint": "street/case/index/pair/timeline/grid/numeral/contact",
+  "sections": [
+   "hero",
+   "work",
+   "experience",
+   "skills",
+   "recognition",
+   "contact"
+  ],
+  "signature": "the dated street the mascot walks",
+  "waived": [
+   "80",
+   "81",
+   "38iii",
+   "68",
+   "39b"
+  ],
+  "prompt": "Tamanna Arora portfolio, one pen one street",
+  "date": "2026-12-19",
+  "mode": "build"
+ }
+]
