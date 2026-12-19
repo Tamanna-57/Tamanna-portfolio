@@ -53,3 +53,12 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
 - **Reduced motion:** the street is still, the walker stands idle, and the wall stops drifting.
 - **Fallbacks:** without WebGL or JavaScript, a still street image (`assets/street-still.webp`) and a static grid of screens show instead.
 - **Entrance:** the headline lines, right column and street rise 22px once (0.8s, staggered 90ms).
+
+## Iteration 3 sections (2026-12-20)
+- **Screen wall motion:** drifts straight up (24 px/s, bottom to top, like the reference) and also moves with the page scroll (0.45×). Cards are light mats (`#F1EFEA`) with the site inset at the top and running off the bottom.
+- **Section tabs:** a 1px hairline across the sheet with an amber label tab flush left (13px uppercase, 0.14em).
+- **Expertise** (`#expertise`):
+  - **Layout:** three blocks on the left (title 39px/500, description 20px, three bullets with 8px amber squares). On the right, a pinned 596px stage crossfades between three tinted panels: `#F4EBDE`, `#E6EDDF`, `#E2E8EF`.
+  - **Panels:** each holds a 646px window mock, scaled to fit, built only from real facts. Panels animate only while showing and on screen. On phones each panel sits under its block.
+- **Skills** (`#skills`): headline (48px/500, muted phrase) and line of copy, then 20 logo tiles (`#EFE9D2`, 1px line, Simple Icons CC0 logos in brand colours), 10 per row on desktop and 4 on phones.
+- **The reference's "can't share" strip is intentionally left out.**

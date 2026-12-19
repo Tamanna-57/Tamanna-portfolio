@@ -66,3 +66,57 @@ async function bootBoard() {
 
 bootStreet().catch((e) => console.warn('street', e));
 bootBoard().catch((e) => console.warn('board', e));
+
+/* ------------------------------------------------ expertise: the stage follows the block you are reading */
+function bootExpertise() {
+  const sec = document.getElementById('expertise');
+  if (!sec) return;
+  const blocks = [...sec.querySelectorAll('.fc-block')];
+  const stage = sec.querySelector('.fc-stage');
+  const layers = [...sec.querySelectorAll('.fc-layer')];
+  const narrow = matchMedia('(max-width: 900px)');
+
+  // on phones each panel sits under its own block; on wider screens they share the pinned stage
+  function place() {
+    layers.forEach((layer, i) => {
+      const home = narrow.matches ? blocks[i] : stage;
+      if (layer.parentElement !== home) home.appendChild(layer);
+    });
+    fit();
+    if (narrow.matches) layers.forEach((l) => l.classList.add('is-on'));
+    else layers.forEach((l, i) => l.classList.toggle('is-on', i === active));
+  }
+  // the window mock is drawn at 646px wide and scaled to whatever room its panel has
+  function fit() {
+    layers.forEach((layer) => {
+      const w = layer.getBoundingClientRect().width || 736;
+      const side = narrow.matches ? 14 : 45;
+      layer.style.setProperty('--fit', Math.min(1, (w - side * 2) / 646).toFixed(4));
+      const win = layer.querySelector('.win');
+      if (win) { win.style.left = `${side}px`; win.style.top = narrow.matches ? '18px' : '34px'; }
+    });
+  }
+  let active = 0;
+  const pick = new IntersectionObserver((entries) => {
+    if (narrow.matches) return;
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      active = +e.target.dataset.fc;
+      layers.forEach((l, i) => l.classList.toggle('is-on', i === active));
+    }
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  blocks.forEach((b) => pick.observe(b));
+  // animate only what is on screen
+  const live = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const targets = e.target === stage ? layers.filter((l) => l.parentElement === stage) : [e.target];
+      targets.forEach((l) => l.classList.toggle('is-live', e.isIntersecting));
+    }
+  });
+  live.observe(stage); layers.forEach((l) => live.observe(l));
+  narrow.addEventListener('change', place);
+  let raf;
+  addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }, { passive: true });
+  place();
+}
+bootExpertise();

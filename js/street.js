@@ -141,6 +141,16 @@ const BUILD = {
     windows(out, x + 34, 18, 2, 1, 22, 0, 14, 12, 0);
     return { w, sign: [x + 46, 40] };
   },
+  hack(out, x) { // a hackathon hall: banner, big windows, a trophy on the roof
+    const w = 130, h = 54, d = 46;
+    out.push(box(w, h, d, x, 0, -d / 2, P.blush)); out.push(box(w + 4, 4, d + 4, x, h, -d / 2, P.blushR));
+    out.push(box(w - 30, 12, 1.4, x, h - 20, 0.4, P.slate));
+    for (let i = 0; i < 4; i++) out.push(box(18, 18, 1.4, x - 42 + i * 28, 10, 0.3, P.glass));
+    out.push(box(12, 8, 6, x + 36, h + 4, -14, P.stone)); out.push(cyl(2, 2, 8, 8, x + 36, h + 12, -14, P.amber));
+    out.push(cyl(6, 3, 8, 10, x + 36, h + 20, -14, P.amber));
+    for (let i = 0; i < 7; i++) out.push(prism([[-3, 0], [3, 0], [0, -6]], 0.8, x - 54 + i * 18, h + 2, 24, [P.awnC, P.awnB, P.awnA][i % 3]));
+    return { w, sign: [x, h - 14, 2.2] };
+  },
   mcil(out, x) { // the coating mill: a tall dark shed, tanks, steel coils
     const w = 150, h = 74, d = 54;
     out.push(box(w, h, d, x, 0, -d / 2, P.slate)); out.push(box(w + 4, 5, d + 4, x, h, -d / 2, P.slateR));
@@ -154,15 +164,16 @@ const BUILD = {
   },
 };
 
-/* Journey, in time order. Facts come from Tamanna's resume and her own update (Lehar dates, Metal Coatings). */
+/* Journey, in time order. Facts from Tamanna's latest resume (Tamanna__Copy__8.pdf). */
 export const STOPS = [
   { key: 'school', sign: 'School', name: 'SDVM Panipat, SGMS Delhi', role: 'CBSE: Class X 95%, Class XII 80%' },
-  { key: 'bennett', sign: 'Bennett University', name: 'Bennett University', role: 'B.Tech CSE (AI/ML), 2024 to 2028' },
+  { key: 'bennett', sign: 'Bennett University', name: 'Bennett University', role: 'B.Tech CSE (AI/ML), 2024 to 2028, GPA 8.54' },
   { key: 'acm', sign: 'ACM', name: 'ACM Research Chapter', role: 'General Secretary, 2025 to 2026' },
   { key: 'uphoria', sign: 'Uphoria', name: 'Uphoria fest', role: 'Media Head, 2025 to 2026' },
   { key: 'summit', sign: 'AI Summit', name: 'Global AI Summit 2025', role: 'TerraViT, 3rd place' },
-  { key: 'lehar', sign: 'Lehar Technologies', name: 'Lehar Technologies', role: 'SDE Intern, Feb to Nov 2026' },
-  { key: 'mcil', sign: 'Metal Coatings', name: 'Metal Coatings (India) Ltd', role: 'Since Nov 2026' },
+  { key: 'lehar', sign: 'Lehar Technologies', name: 'Lehar Technologies', role: 'SDE Intern for KBI Alwar, Feb to Apr 2026' },
+  { key: 'hack', sign: 'Hackathons', name: 'HackSynergy ’26 and HACKNIGHT', role: '2nd place at IPEC Ghaziabad, Top 3 at Masters’ Union' },
+  { key: 'mcil', sign: 'Metal Coatings', name: 'Metal Coatings (India) Ltd', role: 'SDE Intern, May 2026 to present' },
 ];
 
 function fillers(out, x, kind, seed) {

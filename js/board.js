@@ -23,6 +23,7 @@ uniform float uLod;       // atlas mip level that matches the card's on-screen s
 uniform sampler2D uAtlas;
 uniform vec3 uGround;     // the board colour between cards
 uniform vec3 uEdge;       // a card's hairline
+uniform vec3 uMat;        // the light mat each screen sits on
 
 float roundedBox(vec2 p, vec2 hb, float r) {
   vec2 q = abs(p) - hb + r;
@@ -38,13 +39,24 @@ vec3 wallAt(vec2 w, float extraLod) {
   if (d > 1.0) return uGround;
   float pick = mod(cell.x * 3.0 + cell.y * 7.0, uCount);
   vec2 slot = vec2(mod(pick, uCells.x), floor(pick / uCells.x));
-  vec2 st = local / uCard + 0.5;                    // 0..1 across the card, y down
-  st.y *= (2.0 / 3.0) / (3.0 / 4.0);                // a 3:2 window on a 4:3 screen, held at the top
-  st = clamp(st, vec2(0.003), vec2(0.997));
-  vec2 uv = (slot + vec2(st.x, st.y)) / uCells;
-  uv.y = 1.0 - uv.y;                                // atlas rows run top to bottom
-  vec3 c = textureLod(uAtlas, uv, uLod + extraLod).rgb;
-  c = mix(c, uEdge, smoothstep(-1.6, -0.3, d) * 0.55);
+  // the screen sits inset on its mat: margins left, right and top, running off the bottom edge
+  float side = uCard.x * 0.065, top = uCard.y * 0.1;
+  vec2 tl = -uCard * 0.5 + vec2(side, top);
+  float innerW = uCard.x - side * 2.0;
+  vec2 sp = local - tl;                             // px from the screen's top-left corner
+  vec2 innerHalf = vec2(innerW * 0.5, uCard.y);     // tall enough to run past the mat's bottom
+  float ds = roundedBox(sp - innerHalf, innerHalf, 4.0);
+  vec3 c = uMat;
+  if (ds < 1.0) {
+    vec2 st = vec2(sp.x / innerW, sp.y / (innerW * 0.75)); // keep the screen's 4:3 shape, held at the top
+    st = clamp(st, vec2(0.003), vec2(0.997));
+    vec2 uv = (slot + st) / uCells;
+    uv.y = 1.0 - uv.y;                              // atlas rows run top to bottom
+    vec3 shot = textureLod(uAtlas, uv, uLod + extraLod).rgb;
+    shot = mix(shot, uEdge, smoothstep(-1.4, -0.2, ds) * 0.18);
+    c = mix(shot, uMat, smoothstep(-0.7, 0.7, ds));
+  }
+  c = mix(c, uEdge, smoothstep(-1.4, -0.2, d) * 0.08);
   return mix(c, uGround, smoothstep(-0.8, 0.8, d));
 }
 
@@ -114,7 +126,7 @@ export async function createBoard(canvas, screens, { reducedMotion, lowPower } =
     uRes: { value: new THREE.Vector2(1, 1) }, uPan: { value: new THREE.Vector2(0, 0) },
     uCard: { value: new THREE.Vector2(300, 200) }, uGap: { value: 22 }, uRadius: { value: 9 },
     uCount: { value: imgs.length }, uCells: { value: new THREE.Vector2(cols, rows) }, uLod: { value: 0 },
-    uAtlas: { value: tex }, uGround: { value: rgb('#E7E7E4') }, uEdge: { value: rgb('#16140E') },
+    uAtlas: { value: tex }, uGround: { value: rgb('#E7E7E4') }, uEdge: { value: rgb('#16140E') }, uMat: { value: rgb('#F1EFEA') },
   };
   const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vert, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false });
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
@@ -132,7 +144,8 @@ export async function createBoard(canvas, screens, { reducedMotion, lowPower } =
   layout();
 
   // motion: a slow drift; drag to push it, with momentum that settles back into the drift
-  const drift = new THREE.Vector2(-16, -9);
+  const drift = new THREE.Vector2(0, 24);   // straight up, bottom to top
+  let lastScroll = window.scrollY;
   const vel = drift.clone();
   let dragging = null;
   canvas.addEventListener('pointerdown', (e) => {
@@ -183,11 +196,12 @@ export async function createBoard(canvas, screens, { reducedMotion, lowPower } =
     if (!dragging) {
       vel.lerp(drift, 1 - Math.exp(-dt * 2.2));
       uniforms.uPan.value.addScaledVector(vel, dt);
+      const sy = window.scrollY; uniforms.uPan.value.y += (sy - lastScroll) * 0.45; lastScroll = sy; // the page's scroll carries the wall upward
     }
     renderer.render(scene, camera);
   }
   const still = reducedMotion || lowPower;
-  const start = () => { if (!still && !frozen && visible) renderer.setAnimationLoop(frame); };
+  const start = () => { if (!still && !frozen && visible) { lastScroll = window.scrollY; renderer.setAnimationLoop(frame); } };
   const stop = () => renderer.setAnimationLoop(null);
   renderer.render(scene, camera);
   start();
