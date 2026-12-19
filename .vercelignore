@@ -1,0 +1,13 @@
+# Serve only the website. Keep the old site, uploads (resume with phone number), process docs and tooling off the public URL.
+Portfolio Website Build
+__MACOSX
+docs
+src
+tools
+.hallmark
+.impeccable
+PRODUCT.md
+DESIGN.md
+assets/art/walk-keys.json
+assets/art/landmarks.json
+assets/art/poses.svg
