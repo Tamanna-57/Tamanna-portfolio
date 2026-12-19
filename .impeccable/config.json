@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/process/board/index.html"
+        ],
+        "createdAt": "2026-12-19T12:31:11.429Z",
+        "reason": "The user brief pins a warm cream background (pleurat.com feel); deliberate drafting-paper tone, recorded in docs/process/03-direction-and-picks.md"
+      }
+    ]
+  }
+}
