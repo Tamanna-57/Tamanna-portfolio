@@ -1,0 +1,10 @@
+{
+ "width": 3600,
+ "ground": 200,
+ "landmarks": {
+  "campus": 620,
+  "terravit": 1420,
+  "traffic": 2160,
+  "press": 2980
+ }
+}

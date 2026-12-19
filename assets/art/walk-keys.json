@@ -1,0 +1,148 @@
+{
+ "note": "Walk cycle keys [thigh forward, knee bend, toe pitch] in degrees; near leg. Far leg = key + 4. Step = 110ms.",
+ "keys": [
+  [
+   24,
+   3,
+   14
+  ],
+  [
+   14,
+   14,
+   0
+  ],
+  [
+   2,
+   5,
+   0
+  ],
+  [
+   -12,
+   6,
+   -4
+  ],
+  [
+   -24,
+   16,
+   -22
+  ],
+  [
+   -14,
+   44,
+   -30
+  ],
+  [
+   8,
+   58,
+   -10
+  ],
+  [
+   24,
+   24,
+   6
+  ]
+ ],
+ "poses": {
+  "pose-idle": {
+   "near": [
+    3,
+    2,
+    0
+   ],
+   "far": [
+    -5,
+    4,
+    0
+   ],
+   "U": [
+    10,
+    0
+   ],
+   "E": [
+    96,
+    8
+   ],
+   "chai": "near",
+   "steam": true,
+   "tail": 3,
+   "lean": 0
+  },
+  "pose-wave": {
+   "near": [
+    4,
+    2,
+    0
+   ],
+   "far": [
+    -6,
+    5,
+    0
+   ],
+   "U": [
+    100,
+    2
+   ],
+   "E": [
+    62,
+    84
+   ],
+   "chai": "far",
+   "wave": true,
+   "smile": true,
+   "tail": 7,
+   "lean": -4,
+   "headTilt": -5,
+   "lift": 0
+  },
+  "pose-look": {
+   "near": [
+    5,
+    2,
+    0
+   ],
+   "far": [
+    -7,
+    6,
+    0
+   ],
+   "U": [
+    12,
+    -4
+   ],
+   "E": [
+    88,
+    10
+   ],
+   "chai": "near",
+   "lookBack": true,
+   "tail": -4,
+   "lean": -3,
+   "headTilt": 4
+  },
+  "pose-walk": {
+   "near": [
+    24,
+    3,
+    14
+   ],
+   "far": [
+    -24,
+    16,
+    -22
+   ],
+   "U": [
+    2,
+    13.200000000000001
+   ],
+   "E": [
+    70,
+    23.92
+   ],
+   "chai": "near",
+   "tail": 6,
+   "toteSwing": -2,
+   "lean": 3,
+   "headTilt": 0
+  }
+ }
+}

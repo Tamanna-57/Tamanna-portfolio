@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Art sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FBF7EC;font:15px Archivo,Arial;color:#1C1914;padding:24px}
+.row{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}.row div{text-align:center}
+.big svg{height:300px;width:auto}.frames svg{height:150px;width:auto}.tiny svg{height:48px;width:auto}.tiny2 svg{height:24px;width:auto}
+.city{position:relative;height:240px;width:1800px;overflow:hidden;border:1px solid #DED7C7}.city object,.city img{position:absolute;left:0;bottom:0;height:240px;width:3600px}
+</style></head><body>
+<div class="row big" id="poses"></div>
+<div class="row frames" id="walk"></div>
+<div class="row"><div class="tiny" id="t48"></div><div class="tiny2" id="t24"></div><img src="../../../assets/art/favicon.svg" width="32" height="32" alt="favicon"></div>
+<div class="city"><img src="../../../assets/art/city-far.svg" alt=""><img src="../../../assets/art/city-mid.svg" alt=""><img src="../../../assets/art/city-near.svg" alt=""></div>
+<div class="city" style="margin-top:10px"><img style="left:-1800px" src="../../../assets/art/city-far.svg" alt=""><img style="left:-1800px" src="../../../assets/art/city-mid.svg" alt=""><img style="left:-1800px" src="../../../assets/art/city-near.svg" alt=""></div>
+<script>
+fetch('../../../assets/art/mascot.svg').then(r=>r.text()).then(src=>{
+  const make=(id)=>{const d=document.createElement('div');d.innerHTML=src;const s=d.querySelector('svg');s.querySelectorAll('.ta-pose,.ta-walk').forEach(g=>g.style.display=g.id===id?'':'none');const w=document.createElement('div');w.append(s);const l=document.createElement('p');l.textContent=id;w.append(l);return w;};
+  ['pose-idle','pose-walk','pose-wave','pose-look'].forEach(id=>poses.append(make(id)));
+  for(let i=1;i<=8;i++) walk.append(make('walk-'+i));
+  t48.append(make('pose-idle')); t24.append(make('pose-idle'));
+});
+</script></body></html>
