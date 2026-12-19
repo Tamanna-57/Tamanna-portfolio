@@ -67,56 +67,70 @@ async function bootBoard() {
 bootStreet().catch((e) => console.warn('street', e));
 bootBoard().catch((e) => console.warn('board', e));
 
-/* ------------------------------------------------ expertise: the stage follows the block you are reading */
+/* ------------------------------------------------ expertise: the words stay put and change with the card you are on */
 function bootExpertise() {
   const sec = document.getElementById('expertise');
   if (!sec) return;
-  const blocks = [...sec.querySelectorAll('.fc-block')];
-  const stage = sec.querySelector('.fc-stage');
-  const layers = [...sec.querySelectorAll('.fc-layer')];
-  const narrow = matchMedia('(max-width: 900px)');
+  const reads = [...sec.querySelectorAll('.fc-read')];
+  const pics = [...sec.querySelectorAll('.fc-pic')];
+  const wide = matchMedia('(min-width: 961px)');
+  const live = new Set();
+  let active = -1;
 
-  // on phones each panel sits under its own block; on wider screens they share the pinned stage
-  function place() {
-    layers.forEach((layer, i) => {
-      const home = narrow.matches ? blocks[i] : stage;
-      if (layer.parentElement !== home) home.appendChild(layer);
-    });
-    fit();
-    if (narrow.matches) layers.forEach((l) => l.classList.add('is-on'));
-    else layers.forEach((l, i) => l.classList.toggle('is-on', i === active));
+  // a card plays only while it is on screen and, on wide screens, the one the words describe
+  function run() {
+    pics.forEach((p, i) => p.classList.toggle('is-run', live.has(p) && (i === active || !wide.matches)));
   }
-  // the window mock is drawn at 646px wide and scaled to whatever room its panel has
-  function fit() {
-    layers.forEach((layer) => {
-      const w = layer.getBoundingClientRect().width || 736;
-      const side = narrow.matches ? 14 : 45;
-      layer.style.setProperty('--fit', Math.min(1, (w - side * 2) / 646).toFixed(4));
-      const win = layer.querySelector('.win');
-      if (win) { win.style.left = `${side}px`; win.style.top = narrow.matches ? '18px' : '34px'; }
-    });
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    reads.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    pics.forEach((p, k) => p.classList.toggle('is-on', k === i));
+    run();
   }
-  let active = 0;
+
+  // the card crossing the middle of the screen is the one you are reading about
   const pick = new IntersectionObserver((entries) => {
-    if (narrow.matches) return;
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      active = +e.target.dataset.fc;
-      layers.forEach((l, i) => l.classList.toggle('is-on', i === active));
-    }
+    for (const e of entries) if (e.isIntersecting) setActive(+e.target.dataset.i);
   }, { rootMargin: '-45% 0px -45% 0px' });
-  blocks.forEach((b) => pick.observe(b));
-  // animate only what is on screen
-  const live = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const targets = e.target === stage ? layers.filter((l) => l.parentElement === stage) : [e.target];
-      targets.forEach((l) => l.classList.toggle('is-live', e.isIntersecting));
-    }
+  // each card lifts in once, the first time it shows
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-seen'); seen.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  const vis = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? live.add(e.target) : live.delete(e.target);
+    run();
   });
-  live.observe(stage); layers.forEach((l) => live.observe(l));
-  narrow.addEventListener('change', place);
-  let raf;
-  addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }, { passive: true });
-  place();
+  pics.forEach((p) => { pick.observe(p); seen.observe(p); vis.observe(p); });
+  wide.addEventListener('change', run);
+  sec.classList.add('rv-ready');
+  setActive(0);
+
+  // the model card steps through its three models while it plays
+  const ai = sec.querySelector('.fc-s-ai');
+  const aiPic = ai && ai.closest('.fc-pic');
+  if (ai && !reducedMotion) {
+    setInterval(() => {
+      if (document.hidden || !aiPic.classList.contains('is-run')) return;
+      ai.dataset.t = String((+ai.dataset.t + 1) % 3);
+    }, 2600);
+  }
 }
 bootExpertise();
+
+/* ------------------------------------------------ reveals: a heading's words come into focus, tiles rise in left to right */
+function bootReveal() {
+  const els = [...document.querySelectorAll('[data-rv]')];
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
+  els.forEach((el) => el.classList.add('rv-wait'));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.remove('rv-wait');
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.25, rootMargin: '0px 0px -6% 0px' });
+  els.forEach((el) => io.observe(el));
+}
+bootReveal();

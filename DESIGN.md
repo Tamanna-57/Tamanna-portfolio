@@ -54,11 +54,18 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
 - **Fallbacks:** without WebGL or JavaScript, a still street image (`assets/street-still.webp`) and a static grid of screens show instead.
 - **Entrance:** the headline lines, right column and street rise 22px once (0.8s, staggered 90ms).
 
-## Iteration 3 sections (2026-12-20)
+## Iteration 3 sections (2026-12-19)
 - **Screen wall motion:** drifts straight up (24 px/s, bottom to top, like the reference) and also moves with the page scroll (0.45×). Cards are light mats (`#F1EFEA`) with the site inset at the top and running off the bottom.
 - **Section tabs:** a 1px hairline across the sheet with an amber label tab flush left (13px uppercase, 0.14em).
-- **Expertise** (`#expertise`):
-  - **Layout:** three blocks on the left (title 39px/500, description 20px, three bullets with 8px amber squares). On the right, a pinned 596px stage crossfades between three tinted panels: `#F4EBDE`, `#E6EDDF`, `#E2E8EF`.
-  - **Panels:** each holds a 646px window mock, scaled to fit, built only from real facts. Panels animate only while showing and on screen. On phones each panel sits under its block.
-- **Skills** (`#skills`): headline (48px/500, muted phrase) and line of copy, then 20 logo tiles (`#EFE9D2`, 1px line, Simple Icons CC0 logos in brand colours), 10 per row on desktop and 4 on phones.
+- **Expertise** (`#expertise`), reworked in iteration 4 to the reference's split:
+  - **Layout:** the words stay put. A sticky column (top 25svh, 50svh tall) holds the three texts stacked in one grid cell; only the active one shows, coming into focus (opacity + 6px blur, 0.6s). Title clamp(30px, 2.7vw, 42px)/500, description 20px at 34ch, three one-line bullets (max 26rem) with 8px amber squares. Columns: 26rem and 46rem, centred.
+  - **Cards:** the three cards scroll past on the right (stage aspect 10:8.1, at most 72svh tall). The card crossing the middle of the screen is active: full strength, with the light rising from the bottom (a dome mask, 0.8s). The others rest at 22%. Each card lifts in once (clip from the bottom plus a 56px rise).
+  - **Scenes:** every size is in cqw, so a card scales as one picture. One app window (`#FFFEFA`, a bar with three squares and a breadcrumb) runs off the bottom of a tinted stage (`#F4EBDE`, `#E7EEE0`, `#E4EBF0`), with a phone, panel or toast overlapping it.
+    - Development: the KBI Wires admin publishes a product, beside a real screenshot of the live site.
+    - AI & ML: validation numbers for the traffic models, cycling every 2.6s, plus Prakriva and TerraViT.
+    - Manufacturing & ERP: the MCIL press line, live sensors, and a QR fault report on a phone.
+    - Only real facts are used.
+  - **Playback:** a scene plays only while its card is active and on screen. Loops animate only opacity and transform.
+  - **Phones (≤960px):** each text sits above its card.
+- **Skills** (`#skills`): headline (48px/500, muted phrase) whose words come into focus one after another (45ms apart). Then one row of the 10 skills recruiters look for most, from the resume (`#EFE9D2` tiles, 1px line, Simple Icons CC0 logos in brand colours). The tiles rise in from the bottom, left to right, 90ms apart. Phones show two rows of five.
 - **The reference's "can't share" strip is intentionally left out.**
