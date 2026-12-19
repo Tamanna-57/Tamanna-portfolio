@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-19T12:31:11.429Z",
         "reason": "The user brief pins a warm cream background (pleurat.com feel); deliberate drafting-paper tone, recorded in docs/process/03-direction-and-picks.md"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "**/*"
+        ],
+        "createdAt": "2026-12-19T12:33:12.113Z",
+        "reason": "Brief-pinned warm cream canvas, locked in DESIGN.md (approved 2026-12-19)"
       }
     ]
   }

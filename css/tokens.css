@@ -1,0 +1,79 @@
+/* Tokens: the locked system (see DESIGN.md). Source of truth for every colour, face, size, space and timing. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-var-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 88%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+:root {
+  /* Space: one scale, 4px base */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+
+  /* Type: one family (Archivo), three channels: size, weight, width */
+  --text-xs: 0.8125rem;   /* 13: street numerals, slot notes */
+  --text-sm: 0.9375rem;   /* 15: labels, nav, buttons, meta */
+  --text-md: 1.125rem;    /* 18: body */
+  --text-lg: 1.3125rem;   /* 21: hero sentence */
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-lead: 1.3125rem;
+  --text-title: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);       /* 26 at 1440 */
+  --text-section: clamp(2.25rem, 1.75rem + 1.4vw, 2.75rem);      /* 44 at 1440 */
+  --text-display-s: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.45rem + 3.9vw, 4.75rem);      /* 76 at 1440 */
+  --weight-regular: 400; --weight-medium: 560; --weight-bold: 680;
+  --width-body: 100%; --width-label: 106%; --width-title: 106%; --width-section: 110%; --width-display: 114%; --width-street: 112%;
+  --leading-display: 1.0; --leading-section: 1.06; --leading-title: 1.18; --leading-lead: 1.45; --leading-body: 1.58; --leading-label: 1.35;
+  --tracking-display: -0.028em; --tracking-section: -0.02em; --tracking-title: -0.01em;
+  --measure: 62ch;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --dur-step: 110ms;           /* one walk-cycle key; 8 keys = 880ms stride */
+  --dur-draw: 1200ms;          /* city line draw-in on load, once */
+
+  /* Layout */
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-height: 64px; --street-height: clamp(176px, 15vw, 232px);
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Colour: OKLCH, Restrained posture, warm. Marigold means "lit or real"; it is never text. */
+  --color-paper: oklch(97.6% 0.015 90);     /* #FBF7EC drafting cream, the canvas */
+  --color-sheet: oklch(99.4% 0.008 91);     /* #FFFDF7 raised: sticky nav, screenshot mats */
+  --color-paper-2: oklch(95% 0.021 89);     /* #F4EEDF well */
+  --color-paper-3: oklch(92% 0.027 88);     /* #ECE4D1 deeper well (slot ground) */
+  --color-ink: oklch(21.5% 0.011 81);       /* #1C1914 16.4:1 */
+  --color-ink-2: oklch(38.9% 0.018 81);     /* #4A443A 9.0:1 */
+  --color-muted: oklch(52% 0.022 83);       /* #6F685B graphite 5.15:1 on paper (4.36 on paper-3: use ink-2 there) */
+  --color-pencil: oklch(82.9% 0.028 86);    /* #CFC6B3 far city lines, decorative only */
+  --color-rule: oklch(88% 0.023 87);        /* #DED7C7 hairlines */
+  --color-accent: oklch(77.6% 0.159 74);    /* #F2A41C marigold: lit windows, active stop, specs glint */
+  --color-accent-wash: oklch(88% 0.095 82); /* #F7D28E highlighter behind real figures; ink on it 12.2:1 */
+  --color-accent-ink: oklch(53.9% 0.118 68);/* #9A5F00 accent as text 4.89:1 */
+  --color-focus: oklch(60.6% 0.136 65);     /* #B86E00 ring 3.72:1 on paper, 4.4:1 on ink */
+  --color-line-near: var(--color-ink);
+  --color-line-mid: var(--color-muted);
+  --color-line-far: var(--color-pencil);
+
+  --font-display: "Archivo", "Archivo Fallback", Arial, sans-serif;
+  --font-body: "Archivo", "Archivo Fallback", Arial, sans-serif;
+  --font-outlier: var(--font-body);
+
+  /* Shape */
+  --stroke: 1.5px;             /* the one pen: every drawn line */
+  --radius-card: 14px; --radius-media: 10px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+}
