@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction board: Tamanna Arora portfolio (Step 1, not the site)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7EC; --sheet:#FFFDF7; --ink:#1C1914; --ink-2:#4A443A; --graphite:#6F685B; --pencil:#CFC6B3; --rule:#DED7C7;
+  --accent:#F2A41C; --wash:#F7D28E; --accent-ink:#9A5F00; --focus:#B86E00;
+  --font:"Archivo", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.58;font-synthesis:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.note{font-size:15px;font-weight:560;font-stretch:106%;color:var(--graphite);padding:14px 0;border-bottom:1px solid var(--rule)}
+.note b{color:var(--ink)}
+/* hero sketch */
+.hero{position:relative;min-height:calc(100svh - 70px);display:flex;flex-direction:column}
+.route{display:flex;align-items:center;gap:28px;padding:18px 0;font-size:15px;font-weight:560;font-stretch:106%}
+.route .name{font-weight:680;font-stretch:114%;letter-spacing:-0.01em;margin-right:auto;font-size:18px}
+.route .line{position:relative;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.route .line::before{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:1.5px;background:var(--ink);opacity:.25}
+.route span{position:relative;background:var(--paper);padding:0 6px}
+.route span.on::after{content:"";position:absolute;left:50%;top:-14px;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+.route a{color:var(--ink);text-underline-offset:4px}
+.copy{padding-top:clamp(40px,7vh,88px)}
+h1{margin:0;font-size:clamp(2.75rem,1.45rem + 3.9vw,4.75rem);line-height:1.0;font-weight:680;font-stretch:114%;letter-spacing:-0.028em;text-wrap:balance;overflow-wrap:break-word;min-width:0;max-width:22ch}
+h1 .l2{display:block;color:var(--graphite)}
+.lead{font-size:21px;line-height:1.45;color:var(--ink-2);max-width:44ch;margin:22px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;font:560 15px/1 var(--font);font-stretch:106%;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.city{margin-top:auto;width:100%;height:clamp(176px,16vw,230px);display:block}
+.tag{font:560 13px/1 var(--font);font-stretch:112%}
+/* panels */
+section{padding:72px 0;border-top:1px solid var(--rule)}
+h2{font-size:clamp(2.25rem,1.75rem + 1.4vw,2.75rem);line-height:1.06;font-weight:680;font-stretch:110%;letter-spacing:-0.02em;margin:0 0 28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
+.chip{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sheet)}
+.chip i{display:block;height:84px}
+.chip div{padding:10px 12px;font-size:15px;line-height:1.35}
+.chip b{font-weight:560;font-stretch:106%}
+.chip small{display:block;color:var(--graphite);font-size:15px;font-variant-numeric:tabular-nums}
+.scale > div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.scale .k{font-size:15px;color:var(--graphite);font-weight:560;font-stretch:106%}
+mark{background:linear-gradient(transparent 18%,var(--wash) 18%,var(--wash) 88%,transparent 88%);color:inherit;font-weight:560;font-variant-numeric:tabular-nums lining-nums;padding:0 .15em;border-radius:3px}
+.navs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+.nav-card{border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:22px}
+.nav-card h3{margin:0 0 6px;font-size:22px;font-weight:560;font-stretch:106%}
+.nav-card p{margin:0 0 16px;color:var(--ink-2);font-size:16px}
+.toc{list-style:none;margin:0;padding:0;font-size:17px}
+.toc li{display:flex;gap:10px;align-items:baseline;padding:6px 0}
+.toc li::after{content:"";order:2;flex:1;border-bottom:1.5px dotted var(--pencil);transform:translateY(-4px)}
+.toc li span:last-child{order:3;color:var(--graphite);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .route .line{display:none}
+  .route::after{content:"Menu";font-weight:560;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px}
+  .hero{min-height:0}
+  .city{margin-top:56px}
+  .copy{padding-top:36px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note"><b>Direction board, Step 1.</b> A sketch of the direction for your OK, not the site. Headline copy is a draft (Step 2 rewrites it); the city is a rough line sketch (Step 3 draws the real art and mascot).</p>
+
+  <div class="hero">
+    <nav class="route" aria-label="Nav option A, route line sketch">
+      <span class="name">Tamanna Arora</span>
+      <div class="line"><span class="on">Work</span><span>Experience</span><span>Skills</span><span>Recognition</span><span>Contact</span></div>
+      <a href="mailto:tamannaarora9313@gmail.com">Email</a>
+    </nav>
+    <div class="copy">
+      <h1>I build AI that sees <span class="l2">and the apps around it.</span></h1>
+    </div>
+    <p class="lead">Computer vision, IoT pipelines and full-stack products, shipped while studying at Bennett.</p>
+    <div class="actions"><a class="btn primary" href="#work">See my projects</a><a class="btn" href="mailto:tamannaarora9313@gmail.com">Email me</a></div>
+
+    <svg class="city" viewBox="0 0 1440 230" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Sketch of the line-art street: campus, satellite dish, traffic junction, press shop, with a year ruler">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+        <!-- far layer: pencil -->
+        <g stroke="var(--pencil)">
+          <path d="M20 170V96h70v74M120 170V70h56v100M210 170v-52h90v52M360 170V84h48v86M450 170v-40h80v40M600 170V60h60v110M720 170v-70h96v70M880 170V90h50v80M980 170V72h70v98M1110 170v-56h90v56M1250 170V80h60v90M1350 170v-46h80v46"/>
+        </g>
+        <!-- mid layer: graphite -->
+        <g stroke="var(--graphite)">
+          <!-- Bennett campus -->
+          <path d="M150 178v-70l55-34 55 34v70M170 178v-34h22v34M218 178v-34h22v34M190 112h30"/>
+          <!-- TerraViT: dish + satellite -->
+          <path d="M430 178v-44M408 134a28 28 0 0 0 44-30M430 134l18-26"/>
+          <path d="M486 52l14 8-8 14-14-8zM470 50l10 6M506 70l10 6"/>
+          <path d="M452 100q16-20 30-34" stroke-dasharray="3 6"/>
+          <!-- traffic junction: light + camera + crossing -->
+          <path d="M700 178V92M690 92h20v46h-20zM700 104v0M700 116v0M700 128v0"/>
+          <path d="M760 178v-80h26M786 92h18v12h-18z"/>
+          <path d="M640 190h16M666 190h16M692 190h16M718 190h16M744 190h16"/>
+          <!-- press shop with sensor -->
+          <path d="M1000 178v-74h110v74M1020 178v-52h70v52M1055 126v-20M1035 104h40"/>
+          <path d="M1126 108a12 12 0 0 1 0 18M1136 100a24 24 0 0 1 0 34"/>
+        </g>
+        <!-- lit details: marigold -->
+        <g fill="var(--accent)" stroke="none">
+          <circle cx="700" cy="104" r="4"/>
+          <rect x="174" y="122" width="14" height="14" rx="2"/>
+          <circle cx="1116" cy="117" r="4"/>
+        </g>
+        <!-- near layer: ink street + ruler -->
+        <g stroke="var(--ink)">
+          <path d="M0 178h1440"/>
+          <path d="M120 178v10M240 178v6M360 178v6M480 178v10M600 178v6M720 178v6M840 178v10M960 178v6M1080 178v6M1200 178v10M1320 178v6"/>
+        </g>
+        <!-- mascot placeholder -->
+        <g stroke="var(--ink)" stroke-dasharray="4 5">
+          <rect x="292" y="104" width="44" height="74" rx="10"/>
+        </g>
+      </g>
+      <g fill="var(--graphite)" class="tag">
+        <text x="120" y="210" text-anchor="middle">2024</text>
+        <text x="480" y="210" text-anchor="middle">2025</text>
+        <text x="1200" y="210" text-anchor="middle">2026</text>
+        <text x="314" y="96" text-anchor="middle" fill="var(--ink)">mascot</text>
+      </g>
+    </svg>
+  </div>
+
+  <section aria-labelledby="c">
+    <h2 id="c">Colour, measured on paper</h2>
+    <div class="sw">
+      <div class="chip"><i style="background:var(--paper);border-bottom:1px solid var(--rule)"></i><div><b>Paper</b><small>#FBF7EC · canvas</small></div></div>
+      <div class="chip"><i style="background:var(--ink)"></i><div><b>Ink</b><small>#1C1914 · 16.4:1</small></div></div>
+      <div class="chip"><i style="background:var(--ink-2)"></i><div><b>Ink 2</b><small>#4A443A · 9.0:1</small></div></div>
+      <div class="chip"><i style="background:var(--graphite)"></i><div><b>Graphite</b><small>#6F685B · 5.15:1</small></div></div>
+      <div class="chip"><i style="background:var(--pencil)"></i><div><b>Pencil</b><small>#CFC6B3 · far lines</small></div></div>
+      <div class="chip"><i style="background:var(--accent)"></i><div><b>Marigold</b><small>#F2A41C · lit, never text</small></div></div>
+      <div class="chip"><i style="background:var(--wash)"></i><div><b>Highlighter</b><small>#F7D28E · ink 12.2:1</small></div></div>
+      <div class="chip"><i style="background:var(--focus)"></i><div><b>Focus</b><small>#B86E00 · 3.72:1</small></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t">
+    <h2 id="t">One family: Archivo, width as voice</h2>
+    <div class="scale">
+      <div><span class="k">Display 76 / 680 / w114</span><span style="font-size:clamp(2.75rem,1.45rem + 3.9vw,4.75rem);font-weight:680;font-stretch:114%;letter-spacing:-0.028em;line-height:1">Traffic Violation AI</span></div>
+      <div><span class="k">Section 44 / 680 / w110</span><span style="font-size:clamp(2.25rem,1.75rem + 1.4vw,2.75rem);font-weight:680;font-stretch:110%;letter-spacing:-0.02em;line-height:1.06">Selected work</span></div>
+      <div><span class="k">Title 26 / 560 / w106</span><span style="font-size:26px;font-weight:560;font-stretch:106%;letter-spacing:-0.01em">IoT press monitoring</span></div>
+      <div><span class="k">Body 18 / 400</span><span style="max-width:62ch">A live MQTT pipeline reads temperature, vibration and stroke count from <mark>14+ machines</mark>; the analytics dashboard went from <mark>30s to under 6s</mark>.</span></div>
+      <div><span class="k">Label 15 / 560 / w106</span><span style="font-size:15px;font-weight:560;font-stretch:106%">Feb 2026 to present, remote</span></div>
+      <div><span class="k">Figures</span><span><mark>99.8% precision</mark> at <mark>285 FPS</mark>, <mark>92.1% mAP@50</mark>, <mark>3rd at the Global AI Summit 2025</mark></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="n">
+    <h2 id="n">Two nav ideas for Step 4</h2>
+    <div class="navs">
+      <div class="nav-card"><h3>A. Route line</h3><p>A thin street with named stops, sticky on scroll. The mascot's head marks where you are. On phones it becomes a bottom bar.</p>
+        <div class="route" style="padding:0"><div class="line" style="display:flex"><span class="on">Work</span><span>Experience</span><span>Skills</span><span>Contact</span></div></div></div>
+      <div class="nav-card"><h3>B. Chapter index</h3><p>A contents list sits in the hero; a slim sticky bar holds only your name and email.</p>
+        <ul class="toc"><li><span>Selected work</span><span>6 projects</span></li><li><span>Experience</span><span>Lehar</span></li><li><span>Skills</span><span>4 groups</span></li><li><span>Contact</span><span>email</span></li></ul></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

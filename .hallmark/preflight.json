@@ -1,0 +1,18 @@
+{
+  "scanned": "2026-12-19",
+  "design_md": null,
+  "brand_spec": null,
+  "framework": "none (no package.json); brief asks for plain HTML/CSS/JS, Vite only if needed",
+  "fonts": "none in use; old site under 'Portfolio Website Build/' is discarded by request",
+  "palette": "none in use",
+  "motion": "none in use; GSAP (core, ScrollTrigger, DrawSVG) requested by the brief for Step 5",
+  "product": [
+    "Khandelwal Busar Group site: https://khandelwal-busar-group.vercel.app (live, 200; to confirm it is the Khandelwal Busbar site)",
+    "Lehar Technologies site: URL not given",
+    "TerraViT, Traffic Violation AI, IoT press monitoring, SafeNet: no reachable product given; labelled slots by user rule"
+  ],
+  "signal_8_inspo": false,
+  "signal_9_together": false,
+  "preserved": "nothing from the old site's styling",
+  "introduced": "custom Hallmark direction from docs/process/02-art-direction.md"
+}
