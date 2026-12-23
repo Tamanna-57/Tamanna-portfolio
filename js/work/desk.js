@@ -411,7 +411,7 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
   function syncUi(s) {
     const item = s.item;
     if (narrow && s.open) { focus = 'left'; frameViews(); }
-    if (!item || item.kind === 'opening') ui.folio.textContent = 'Contents';
+    if (!item || item.kind === 'opening') ui.folio.textContent = 'The first pages';
     else if (item.kind === 'end') ui.folio.textContent = 'The last page';
     else ui.folio.textContent = `${item.title}, ${CHAPTERS[item.ch]}`;
     ui.prev.disabled = s.spread === 0;

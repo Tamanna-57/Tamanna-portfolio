@@ -237,8 +237,10 @@ export function createBook({ anisotropy = 4, coarse = false, walkerImg = null, o
     return CT + EPS * 2 + tr + (tl - tr) * t;
   }
 
+  let pending = null; // a turn asked for while the cover is still opening
   function goTo(target) {
     target = Math.max(0, Math.min(SPREADS.length - 1, target));
+    if (thetaTo === 0 && theta < -0.01) { pending = target; return; }
     if (target === spread || theta < -0.01 || flights.length || queue.length || drag) return;
     const forward = target > spread;
     const n = Math.abs(target - spread);
@@ -267,12 +269,12 @@ export function createBook({ anisotropy = 4, coarse = false, walkerImg = null, o
     warm();
     onChange(state());
   }
-  const next = () => goTo(spread + 1);
-  const prev = () => goTo(spread - 1);
+  const next = () => goTo((pending ?? spread) + 1);
+  const prev = () => goTo((pending ?? spread) - 1);
 
   /* ---------------- open and close */
   function open() { thetaTo = 0; warm(); onChange(state()); }
-  function close() { thetaTo = -Math.PI; clearPhoto(); onChange(state()); }
+  function close() { thetaTo = -Math.PI; pending = null; clearPhoto(); onChange(state()); }
   const isOpen = () => thetaTo === 0;
 
   /* ---------------- the live-site photo: hover to scroll the captured site */
@@ -458,6 +460,7 @@ export function createBook({ anisotropy = 4, coarse = false, walkerImg = null, o
       busy = true;
     }
     flap.rotation.z = theta;
+    if (pending !== null && theta >= 0) { const t = pending; pending = null; goTo(t); busy = true; }
     const closed = -theta / Math.PI;
     group.position.x = group.userData.baseX - (PW / 2) * closed;
     spine.visible = closed > 0.35;
