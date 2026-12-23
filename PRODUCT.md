@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and JavaScript (the user's build brief, 2026-12-19), with Vite only if a build step is needed. GSAP (core, ScrollTrigger, DrawSVG) for motion. No Three.js and no Superdesign unless the user asks. Hosting: Vercel (said earlier); the domain is undecided.
+Static HTML, CSS and JavaScript (the user's build brief, 2026-12-19), with Vite only if a build step is needed. Three.js (vendored r186) for the 3D street, the screen wall and the work book, allowed by the user in iteration 2; no Superdesign. Hosting: Vercel (said earlier); the domain is undecided.
 
 ## Users
 

@@ -69,3 +69,12 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
   - **Phones (≤960px):** each text sits above its card.
 - **Skills** (`#skills`): headline (48px/500, muted phrase) whose words come into focus one after another (45ms apart). Then one row of the 10 skills recruiters look for most, from the resume (`#EFE9D2` tiles, 1px line, Simple Icons CC0 logos in brand colours). The tiles rise in from the bottom, left to right, 90ms apart. Phones show two rows of five.
 - **The reference's "can't share" strip is intentionally left out.**
+
+## Iteration 5: the Work section, her desk and the work book (2026-12-23)
+- **Story:** the walk continues. In a pinned stage (330svh of scroll, 100svh tall) she walks in from the left, sets her cutting chai down and waves, then the camera rises over the desk to the work book. Scroll drives the walk and the camera; nothing moves the page scroll from script.
+- **Room:** modelled in code in the street's flat low-poly style, all vertex colours on one material: cream wall `#F4ECD6`, oak desk `#C9A47E`, a window onto a skyline, a cork memory board, an amber lamp, a plant, a pencil and sticky notes. Daylight from the window (one directional light with a frozen shadow map), a hemisphere fill, a small warm lamp light.
+- **Book:** an ink cloth hardcover `#2E2924` with amber foil and her silhouette. The cover swings on the spine; the contents page jumps to any project; pages curl as they turn (a vertex shader bends each sheet around the spine; a pool of four sheets riffles through jumps). Turn by clicking a page, dragging its corner, the arrow keys or the book bar; the corner lifts under the pointer.
+- **Pages:** 1024x768 canvases in General Sans on ruled paper: chapter, title, role, a short lede, up to three real numbers, points and the stack on the left; a taped-in photo of the live site (hover scrolls the real captured site), a results table or a diagram on the right. Every fact is from the resume, the repos' READMEs or the live sites.
+- **Phones:** the open book is read one page at a time; the bar adds "As a list".
+- **Fallbacks:** reduced motion shows the book at once without pinning; no WebGL shows the same pages as a plain list (also always available to screen readers and from "Read as a list").
+- **Performance:** renders only when something changes (scroll, pointer, a page in motion); 19 draw calls, about 2.4k triangles. Without a GPU it draws at 0.6 pixel ratio, without antialiasing and at most 10 times a second.

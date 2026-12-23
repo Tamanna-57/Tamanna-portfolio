@@ -134,3 +134,36 @@ function bootReveal() {
   els.forEach((el) => io.observe(el));
 }
 bootReveal();
+
+/* ------------------------------------------------ work: her desk and the work book, loaded as you approach */
+function bootDesk() {
+  const root = document.querySelector('[data-desk]');
+  if (!root) return;
+  const listBtn = root.querySelector('[data-list]');
+  listBtn.addEventListener('click', () => {
+    const on = root.classList.toggle('show-list');
+    listBtn.setAttribute('aria-expanded', String(on));
+    listBtn.textContent = on ? 'Hide the list' : 'Read as a list';
+    if (on) root.querySelector('#book-list').focus();
+  });
+  // on phones the open book's pages are small: the bar offers the same pages as a plain list
+  root.querySelector('[data-list-bar]').addEventListener('click', () => {
+    root.querySelector('[data-close]').click();
+    if (!root.classList.contains('show-list')) listBtn.click(); else root.querySelector('#book-list').focus();
+  });
+  if (!webgl) { root.classList.add('no-gl'); root.classList.remove('is-on'); return; }
+  const go = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    go.disconnect();
+    try {
+      const { createDesk } = await import('./work/desk.js');
+      const desk = await createDesk(root, { reducedMotion, lowPower });
+      if (location.search.includes('debug')) window.__desk = desk; // test hook only
+    } catch (err) {
+      console.warn('desk', err);
+      root.classList.add('no-gl');
+    }
+  }, { rootMargin: '1600px 0px' });
+  go.observe(root);
+}
+bootDesk();

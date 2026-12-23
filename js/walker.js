@@ -113,8 +113,8 @@ export function createWalker(host, { label = 'Tamanna walking' } = {}) {
     arm.hand.setAttribute('transform', `translate(0 ${L.fore + 0.6}) rotate(${handRot.toFixed(2)})`);
   };
 
-  // phase: stride position 0..1. pose: 'walk' | 'idle' | 'wave'
-  function draw(phase, pose = 'walk') {
+  // phase: stride position 0..1. pose: 'walk' | 'idle' | 'wave'. holding: false once the chai is put down
+  function draw(phase, pose = 'walk', { holding = true } = {}) {
     let n, f, bob, lean = 3, tilt = 0, tailRot = 5, U, E;
     if (pose === 'walk') {
       const kn = keyAt(phase), kf = keyAt(phase + 0.5);
@@ -134,7 +134,7 @@ export function createWalker(host, { label = 'Tamanna walking' } = {}) {
     tail.setAttribute('transform', `translate(-6 -2) rotate(${tailRot.toFixed(2)})`);
     setArm(armF, U[1], E[1], U[1] + E[1]);
     const waving = pose === 'wave';
-    chai.style.display = waving ? 'none' : '';
+    chai.style.display = waving || !holding ? 'none' : '';
     wave.style.display = waving ? '' : 'none';
     setArm(armN, U[0], E[0], waving ? U[0] + E[0] - 12 + Math.sin(phase * Math.PI * 6) * 10 : U[0] + E[0]);
     shadow.setAttribute('rx', (15 - Math.max(0, -bob) * 0.6).toFixed(2));
