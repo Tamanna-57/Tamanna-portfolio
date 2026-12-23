@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#F4ECD6;font:12px sans-serif;color:#57534A}
+.row{display:flex;gap:2px;padding:6px 8px;align-items:flex-end}
+.cell{width:110px;height:176px;position:relative;background:#EFE5CC}
+.cell span{position:absolute;left:4px;top:2px}
+.w{position:absolute;left:18px;top:14px;width:76px;height:122px;transform:scale(1.25);transform-origin:0 0}
+.walker-svg{width:100%;height:100%;overflow:visible}
+</style></head><body><script type="module">
+import { createWalker } from '../../../js/walker.js';
+function row(title, frames) {
+  const r = document.createElement('div'); r.className = 'row'; document.body.appendChild(r);
+  for (const [label, fn] of frames) {
+    const c = document.createElement('div'); c.className = 'cell'; r.appendChild(c);
+    const s = document.createElement('span'); s.textContent = label; c.appendChild(s);
+    const h = document.createElement('div'); h.className = 'w'; c.appendChild(h);
+    fn(createWalker(h));
+  }
+}
+row('walk', [...Array(8)].map((_, i) => [`walk ${i}/8`, (w) => w.draw(i / 8, 'walk')]));
+row('walk no chai', [...Array(8)].map((_, i) => [`free ${i}/8`, (w) => w.draw(i / 8, 'walk', { holding: false })]));
+row('wave', [...Array(8)].map((_, i) => [`wave t=${(i * 0.075).toFixed(2)}`, (w) => w.draw(0, 'wave', { holding: false, t: i * 0.075 })]));
+// a blended sequence: idle > reach > idle > wave, as the desk plays it, sampled every 0.15s
+const seq = [];
+for (let i = 0; i < 16; i++) seq.push([`seq ${(i * 0.15).toFixed(2)}s`, (w) => {
+  let pose = 'idle', hold = true; const steps = Math.round(i * 0.15 / 0.025);
+  for (let s = 0; s <= steps; s++) { const tt = s * 0.025;
+    pose = tt < 0.2 ? 'idle' : tt < 1.0 ? 'reach' : tt < 1.35 ? 'idle' : 'wave'; hold = tt < 0.75;
+    w.draw(0, pose, { holding: hold, dt: 0.025 }); }
+}]);
+row('seq a', seq.slice(0, 8)); row('seq b', seq.slice(8));
+row('stills', [['idle', (w) => w.draw(0, 'idle', { t: 0 })], ['idle br', (w) => w.draw(0, 'idle', { t: 0.85 })], ['look', (w) => w.draw(0, 'look', { holding: false, t: 0 })], ['reach', (w) => w.draw(0, 'reach', { t: 0 })]]);
+document.body.dataset.done = 1;
+</script></body></html>

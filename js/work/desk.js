@@ -10,7 +10,7 @@ import { loadFonts, SPREADS, CHAPTERS } from './pages.js';
 const BOOK = new THREE.Vector3(0.6, 7.61, -1.5);  // where the spine lies on the desk
 const GIRL_H = 15.2;                               // she is about 152 cm: not tall
 const STRIDE = 68 * (GIRL_H / 104);                // one walk cycle, in scene units
-const WALK = { from: -24, to: -3.2, z: 2.8 };
+const WALK = { from: -24, to: -5.7, z: 2.8 };
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -148,7 +148,8 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
   const coarse = matchMedia('(pointer: coarse)').matches;
 
   // without a GPU (software rendering, or data saver) the stage draws smaller and less often, so the page still scrolls freely
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance' });
+  // ?capture is for frame-exact recordings only: it keeps the drawing buffer between frames
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance', preserveDrawingBuffer: /[?&]capture\b/.test(location.search) });
   renderer.setPixelRatio(lowPower ? 0.6 : Math.min(devicePixelRatio, 1.75));
   renderer.shadowMap.enabled = !lowPower;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -173,7 +174,7 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
   scene.add(room);
 
   const chai = buildChai();
-  chai.position.set(-3.3, 8.08, 0.25);
+  chai.position.set(WALK.to + 2.75, 8.08, 1.25); // where her hand sets it down
   chai.visible = false;
   scene.add(chai);
 
@@ -226,18 +227,20 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
   }
 
   /* ---------------- per-frame */
+  let pS = p;                 // the scroll position the scene follows, eased so wheel steps glide
   let openK = 0;              // 0 = looking at the closed book, 1 = reading
   let lean = new THREE.Vector2(), leanTo = new THREE.Vector2();
-  let girl = { x: WALK.from, dir: 1, phase: 0, wave: 0 };
   let last = performance.now();
   const camPos = new THREE.Vector3(), camTarget = new THREE.Vector3();
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
   let shadowsDirty = true;
+  // story beats, as fractions of the pinned scroll
+  const BEAT = { walkFrom: 0.03, walkTo: 0.28, fadeFrom: 0.46, fadeTo: 0.56, riseFrom: 0.48, riseTo: 0.72, ready: 0.66 };
 
   function placeCamera() {
-    // scroll path: side view while she walks in, then up over the desk to the book
-    const k1 = smooth(0.0, 0.4, p);
-    const k2 = smooth(0.42, 0.66, p);
+    // scroll path: side view while she walks in, a hold while she settles, then up over the desk to the book
+    const k1 = smooth(0.0, 0.46, pS);
+    const k2 = smooth(BEAT.riseFrom, BEAT.riseTo, pS);
     camPos.lerpVectors(views.side.pos, views.sideIn.pos, k1); camTarget.lerpVectors(views.side.target, views.sideIn.target, k1);
     camPos.lerp(views.closed.pos, k2); camTarget.lerp(views.closed.target, k2);
     const o = ease(openK);
@@ -248,76 +251,101 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
     camera.position.copy(camPos).add(v1);
     v2.set(lean.x * 0.18, lean.y * 0.1, 0).multiplyScalar(lk);
     camera.lookAt(v2.add(camTarget));
+    camera.updateMatrixWorld();
   }
   const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
+  /* ---------------- her: walks at her own pace toward where the scroll points, then a small routine */
+  const girl = { x: WALK.from, v: 0, dir: 1, face: 1, phase: 0, holding: true, placed: false, seq: -1, drop: 0 };
+  // after she arrives: [ends at, pose] on her own clock; the chai leaves her hand at RELEASE
+  const ROUTINE = [[0.3, 'idle'], [1.1, 'reach'], [1.45, 'idle'], [3.7, 'wave'], [Infinity, 'look']];
+  const RELEASE = 0.88;
+  function setChai(on) {
+    chai.visible = on;
+    girl.drop = on && !reducedMotion ? 1 : 0;
+    shadowsDirty = true; dirty = true;
+  }
   const proj = new THREE.Vector3();
-  function placeGirl(dt) {
-    // she walks in from the left, stops at the desk, sets her chai down and waves
-    const walkT = smooth(0.03, 0.3, p);
-    const x = lerp(WALK.from, WALK.to, walkT);
-    const dx = x - girl.x;
-    if (Math.abs(dx) > 1e-4) girl.dir = Math.sign(dx);
-    girl.phase += Math.abs(dx) / STRIDE;
-    girl.x = x;
-    const fade = 1 - smooth(0.4, 0.5, p) - (openK > 0 ? 1 : 0);
-    const holding = p < 0.33;
-    const waving = p >= 0.345 && p < 0.5 && !reducedMotion;
-    chai.visible = !holding;
-    if (chai.visible) {
-      const drop = 1 - smooth(0.33, 0.35, p);
-      if (Math.abs(chai.position.y - (8.08 + drop * 0.5)) > 1e-4) shadowsDirty = true;
-      chai.position.y = 8.08 + drop * 0.5;
+  function girlStep(dt) {
+    const target = lerp(WALK.from, WALK.to, Math.min(1, Math.max(0, (pS - BEAT.walkFrom) / (BEAT.walkTo - BEAT.walkFrom))));
+    const dx = target - girl.x;
+    // accelerate toward a speed that closes the gap: a stroll, or a brisk walk if you scrolled far ahead
+    const vmax = Math.abs(dx) > 7 ? 16 : 9.5;
+    const want = Math.abs(dx) < 0.01 ? 0 : Math.sign(dx) * Math.min(vmax, Math.abs(dx) * 3);
+    girl.v += (want - girl.v) * Math.min(1, dt * 6);
+    let nx = girl.x + girl.v * dt;
+    if ((target - nx) * dx < 0) { nx = target; girl.v = 0; } // never overshoot the mark
+    girl.phase += Math.abs(nx - girl.x) / STRIDE;               // feet follow the ground covered: no sliding
+    girl.x = nx;
+    if (Math.abs(girl.v) > 0.4) girl.dir = Math.sign(girl.v);
+    girl.face += (girl.dir - girl.face) * Math.min(1, dt * 14);  // she turns round, rather than flipping
+    const walking = Math.abs(girl.v) > 0.35;
+    const arrived = !walking && Math.abs(girl.x - WALK.to) < 0.05;
+    // offstage again: she takes her chai with her
+    if (girl.placed && girl.x < WALK.from + 2.5) { girl.placed = false; girl.holding = true; setChai(false); }
+    let pose = 'idle';
+    if (walking) { pose = 'walk'; if (girl.seq >= 0 && girl.holding) girl.seq = -1; }
+    else if (arrived) {
+      if (!girl.placed && girl.seq < 0) girl.seq = 0;
+      if (girl.seq >= 0) {
+        girl.seq += dt;
+        if (girl.holding && girl.seq > RELEASE) { girl.holding = false; girl.placed = true; setChai(true); }
+        pose = ROUTINE.find(([endT]) => girl.seq < endT)[1];
+      } else pose = 'look';
     }
-    let pose = 'walk';
-    if (walkT >= 1) pose = waving ? 'wave' : 'idle';
-    if (pose === 'wave') girl.wave += dt * 0.9;
-    walker.draw(pose === 'wave' ? girl.wave : girl.phase, pose, { holding });
-    if (fade <= 0.001 || reducedMotion) { host.style.opacity = '0'; return false; }
+    // once the camera has moved on, the chai is on the desk however fast you scrolled
+    if (pS > BEAT.riseFrom + 0.02 && !girl.placed) { girl.placed = true; girl.holding = false; setChai(true); }
+    if (girl.drop > 0) { girl.drop = Math.max(0, girl.drop - dt / 0.22); chai.position.y = 8.08 + 0.35 * girl.drop * girl.drop; shadowsDirty = true; dirty = true; }
+    walker.draw(girl.phase, pose, { holding: girl.holding, dt });
+
+    const fade = (1 - smooth(BEAT.fadeFrom, BEAT.fadeTo, pS)) * (1 - ease(openK));
+    if (fade <= 0.001 || reducedMotion) { if (host.style.opacity !== '0') host.style.opacity = '0'; return girl.drop > 0; }
     // size and place her from two projected points: her feet and the top of her head
     proj.set(girl.x, 0, WALK.z).project(camera);
     const fx = (proj.x + 1) / 2 * W, fy = (1 - proj.y) / 2 * H;
     proj.set(girl.x, GIRL_H, WALK.z).project(camera);
     const hy = (1 - proj.y) / 2 * H;
     const hPx = ((fy - hy) / 104) * 122, wPx = hPx * (76 / 122);
+    const sx = Math.sign(girl.face || 1) * Math.max(0.08, Math.abs(girl.face));
     host.style.width = `${wPx.toFixed(1)}px`; host.style.height = `${hPx.toFixed(1)}px`;
-    host.style.transform = `translate3d(${(fx - wPx * (34 / 76)).toFixed(1)}px, ${(fy - hPx * (116 / 122)).toFixed(1)}px, 0) scaleX(${girl.dir < 0 ? -1 : 1})`;
+    host.style.transform = `translate3d(${(fx - wPx * (34 / 76)).toFixed(1)}px, ${(fy - hPx * (116 / 122)).toFixed(1)}px, 0) scaleX(${sx.toFixed(3)})`;
     host.style.opacity = fade.toFixed(3);
-    return pose === 'wave';
+    return true; // she breathes and blinks while she is on screen
   }
 
-  function step(dt) {
+  /* ---------------- one loop: she moves every frame; the 3D scene redraws only when it changes */
+  let raf = 0, visible = false, W = 1, H = 1, dirty = true, lastRender = 0;
+  const camMem = new Float32Array(16);
+  function request(markDirty = true) { if (markDirty) dirty = true; if (!raf && visible) raf = requestAnimationFrame(frame); }
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
     let busy = false;
+    const ds = p - pS;
+    if (Math.abs(ds) > 2e-4) { pS += ds * (1 - Math.exp(-dt * 7)); busy = true; } else pS = p;
     const target = book.state().open ? 1 : 0;
     if (Math.abs(openK - target) > 1e-4) {
-      openK += Math.sign(target - openK) * dt / (reducedMotion ? 0.25 : 1.1);
-      openK = Math.min(1, Math.max(0, openK));
+      openK = Math.min(1, Math.max(0, openK + Math.sign(target - openK) * dt / (reducedMotion ? 0.25 : 1.1)));
       busy = true;
     }
     lean.lerp(leanTo, Math.min(1, dt * 6));
     if (lean.distanceTo(leanTo) > 0.002) busy = true;
-    const bookBusy = book.update(dt);
-    if (bookBusy) busy = true;
+    if (book.update(dt)) { busy = true; dirty = true; }
     if (book.theta > -Math.PI + 1e-3 && book.theta < -1e-3) shadowsDirty = true;
     placeCamera();
-    if (placeGirl(dt)) busy = true;
-    stage.classList.toggle('is-ready', p > 0.6 || target === 1);
+    const e = camera.matrixWorld.elements;
+    for (let i = 0; i < 16; i++) if (Math.abs(e[i] - camMem[i]) > 1e-6) { dirty = true; camMem.set(e); break; }
+    if (girlStep(dt)) busy = true;
+    stage.classList.toggle('is-ready', p > BEAT.ready || target === 1);
     stage.classList.toggle('is-open', target === 1);
     stage.classList.toggle('is-early', p < 0.06 && target === 0);
-    return busy;
-  }
-
-  /* ---------------- render on demand */
-  let raf = 0, visible = false, W = 1, H = 1, held = 0;
-  function request() { if (!raf && !held && visible) raf = requestAnimationFrame(frame); }
-  function frame(now) {
-    raf = 0;
-    if (lowPower && now - last < 100) { held = setTimeout(() => { held = 0; request(); }, 100 - (now - last)); return; }
-    const dt = Math.min(lowPower ? 0.12 : 0.05, (now - last) / 1000); last = now;
-    const busy = step(dt);
-    if (shadowsDirty && renderer.shadowMap.enabled) { renderer.shadowMap.needsUpdate = true; shadowsDirty = false; }
-    renderer.render(scene, camera);
-    if (busy) request();
+    // without a GPU the scene redraws at most ten times a second; her figure still moves every frame
+    if (dirty && (!lowPower || now - lastRender > 100)) {
+      if (shadowsDirty && renderer.shadowMap.enabled) { renderer.shadowMap.needsUpdate = true; shadowsDirty = false; }
+      renderer.render(scene, camera);
+      lastRender = now; dirty = false;
+    }
+    if (busy || dirty) request(false);
   }
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
@@ -328,16 +356,16 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
     request();
   }
   new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
     if (visible) { last = performance.now(); request(); }
   }).observe(stage);
   addEventListener('scroll', () => {
     const np = readScroll();
     if (np !== p) {
       p = np;
-      if (p < 0.45 && book.state().open) book.close(); // walking back out closes the book
-      request();
+      if (p < BEAT.fadeFrom && book.state().open) book.close(); // walking back out closes the book
+      request(false);
     }
   }, { passive: true });
 
@@ -350,7 +378,7 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
     ray.setFromCamera(ndc, camera);
     return ray.ray;
   }
-  const atDesk = () => p > 0.55 || book.state().open;
+  const atDesk = () => p > BEAT.ready - 0.06 || book.state().open;
   canvas.addEventListener('pointermove', (e) => {
     const r = toRay(e);
     if (e.pointerType === 'mouse') leanTo.set(ndc.x, ndc.y);
@@ -429,8 +457,9 @@ export async function createDesk(root, { reducedMotion = false, lowPower = false
   frameViews();
   resize();
   p = readScroll();
+  pS = p; // arriving mid-scene: start where the page already is
   try { await renderer.compileAsync(scene, camera); } catch { /* compiles on first frame instead */ }
   root.classList.add('is-on');
   request();
-  return { book, renderer };
+  return { book, renderer, scene, camera };
 }
