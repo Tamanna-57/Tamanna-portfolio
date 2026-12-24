@@ -81,7 +81,8 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
 
 ## Iteration 6: how she moves (2026-12-23)
 - **Rig:** every pose (walk, idle, reach, wave, look) is one set of joint angles, so poses crossfade (0.3 to 0.45 s, ease in-out) instead of snapping. Idle breathes (3.4 s cycle) and she blinks every 2.4 to 5.6 s, sometimes twice.
-- **Wave:** the elbow comes out in front at chest height and the forearm swings up and forward about 1.7 times a second, so the hand waves clear of her face; body, head and ponytail sway with it.
+- **Wave:** kept simple, one wave: the elbow comes out in front at chest height and the forearm makes one easy swing (1.25 a second), so the hand waves clear of her face; the body barely moves.
 - **Desk walk-in:** scroll sets where she should be; she walks there at her own pace (a stroll up to 9.5 units/s, brisk up to 16 if you scrolled far ahead), easing in and out, and her steps follow the ground she covers, so her feet never slide. She turns round rather than flipping when you scroll back.
-- **Arrival routine, on her own clock:** a beat, then she leans in and sets the chai on the desk where her hand is, straightens, waves for about two seconds and settles looking at the book. The camera's scroll path keeps a hold while this plays (beats in `BEAT` in js/work/desk.js).
+- **Arrival routine, on her own clock:** a beat, then she leans in and sets the chai on the desk where her hand is, waves once (a single easy swing, about 0.8 s) and the camera moves on to the work book by itself while she fades. Scrolling back into the walk undoes it (beats in `BEAT` in js/work/desk.js).
+- **Place in the page (2026-12-24):** the Work section is the last section, after Skills: the journey ends at her desk. The nav follows the page order: Journey, Expertise, Skills, Work.
 - **Smoothness:** the scene follows an eased copy of the scroll position, so wheel steps glide. One loop moves her every frame; the 3D scene redraws only when the camera or the book changes.

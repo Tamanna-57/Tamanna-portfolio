@@ -20,9 +20,9 @@
   <header class="nav">
     <a class="wordmark" href="#top" aria-label="Tamanna Arora, back to top">Tamanna Arora</a>
     <a class="nav-link" href="#journey">Journey</a>
-    <a class="nav-link" href="#work">Work</a>
     <a class="nav-link" href="#expertise">Expertise</a>
     <a class="nav-link" href="#skills">Skills</a>
+    <a class="nav-link" href="#work">Work</a>
     <a class="btn btn--amber" href="mailto:tamannaarora9313@gmail.com">Email me</a>
   </header>
 
@@ -67,61 +67,6 @@
           <img src="assets/screens/zoomeet-1.webp" alt="" loading="lazy" decoding="async" width="960" height="720">
         </div>
         <canvas aria-hidden="true"></canvas>
-      </div>
-    </section>
-
-    <section class="desk" id="work" aria-labelledby="desk-title" data-desk>
-      <span class="sec-tab" aria-hidden="true">Work</span>
-      <div class="desk-track">
-        <div class="desk-stage">
-          <canvas aria-hidden="true"></canvas>
-          <div class="desk-walker" data-desk-walker></div>
-          <div class="desk-head">
-            <h2 class="desk-title" id="desk-title">Everything I&rsquo;ve built, in one book.</h2>
-            <p class="desk-sub">Websites, models and factory software from 2024 to 2026. Open it, jump from the contents and turn the pages.</p>
-            <div class="desk-actions">
-              <button class="btn btn--amber" type="button" data-open>Open the book</button>
-              <button class="btn btn--ghost" type="button" data-list aria-controls="book-list" aria-expanded="false">Read as a list</button>
-            </div>
-          </div>
-          <p class="desk-cue" aria-hidden="true">Scroll to follow her in</p>
-          <div class="book-bar" role="toolbar" aria-label="The work book">
-            <button type="button" class="bb-btn" data-contents>Contents</button>
-            <button type="button" class="bb-btn bb-arrow" data-prev aria-label="Previous page"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
-            <span class="bb-folio" data-folio aria-live="polite">Contents</span>
-            <button type="button" class="bb-btn bb-arrow" data-next aria-label="Next page"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
-            <span class="bb-links" data-links></span>
-            <button type="button" class="bb-btn bb-list" data-list-bar aria-controls="book-list">As a list</button>
-            <button type="button" class="bb-btn" data-close aria-label="Close the book">Close</button>
-          </div>
-        </div>
-      </div>
-      <div class="book-list" id="book-list" tabindex="-1">
-        <h3 class="bl-title">The work book, as a list</h3>
-        <ol class="bl-chapters">
-          <li class="bl-ch"><h3>Websites</h3>
-            <ol>
-              <li class="bl-item"><h4>Khandelwal Busar Group</h4><p class="bl-meta">Website for a family of steel companies, 2026</p><p>One site for the group that rolls, galvanises, presses and welds steel for India&rsquo;s automotive, power and telecom makers.</p><ul><li>The group&rsquo;s story told as you scroll, year by year</li><li>Each company in the group, with what it makes</li><li>Scroll-driven motion built with GSAP</li></ul><p class="bl-meta">Built with Vite, GSAP</p><p class="bl-links"><a href="https://khandelwal-busar-group.vercel.app" target="_blank" rel="noopener">Visit the site</a></p></li>
-              <li class="bl-item"><h4>KBI Wires</h4><p class="bl-meta">Website revamp, at Lehar Technologies, Feb to Apr 2026</p><p>A new website for the galvanised wire business of KBI&rsquo;s plant in Alwar: steel tape, wire and strip for cable armour.</p><ul><li>A 3D intro of the wire line, with a way to skip it</li><li>On desktop, scrolling moves the page sideways through seven sections</li><li>A thin wire under the header draws itself as you go</li></ul><p class="bl-meta">Built with Vite, Three.js, GSAP</p><p class="bl-links"><a href="https://kbi-wires.vercel.app" target="_blank" rel="noopener">Visit the site</a></p></li>
-              <li class="bl-item"><h4>Metal Coatings (India) Ltd</h4><p class="bl-meta">Company website, as an SDE intern, May 2026 to now</p><p>The company site rebuilt with an interactive Three.js model, and an editor the office uses without calling a developer.</p><ul><li>Edit mode: click any text to type, change images, reorder lists</li><li>Investor filings uploaded, replaced and archived by date</li><li>Reads the annual report PDF and updates the figures after a check</li></ul><p class="bl-meta">Built with Next.js, TypeScript, Tailwind, Three.js, Google Cloud Storage</p><p class="bl-links"><a href="https://mcil-website.vercel.app" target="_blank" rel="noopener">Visit the site</a></p></li>
-              <li class="bl-item"><h4>More sites</h4><p class="bl-meta">Seven more, all live, 2024 to 2026</p><p>From a home bakery to a video-call app: smaller sites and web apps I built and put online.</p><ul><li>VectorShift, Bakes by Mom and Neuvia</li><li>Velcoris Industries and Zoomeet</li><li>Smriti and SoftMatch</li></ul><p class="bl-meta">Built with React, Next.js, Tailwind, Vercel</p><p class="bl-links"><a href="https://bakesbymom-msbw.vercel.app/" target="_blank" rel="noopener">Bakes by Mom</a> <a href="https://zoom-clone-six-wine.vercel.app/" target="_blank" rel="noopener">Zoomeet</a></p></li>
-            </ol>
-          </li>
-          <li class="bl-ch"><h3>AI and ML</h3>
-            <ol>
-              <li class="bl-item"><h4>Traffic Violation AI</h4><p class="bl-meta">Four YOLO detectors and a classifier, one dashboard, Project</p><p>Upload a photo or a video and every model runs on it: an annotated result, a summary per class and a CSV of every detection.</p><ul><li>99.8% precision, parking model</li><li>285 frames per second</li><li>92.1% mAP@50, driver monitoring</li><li>An 8-class violation detector on 6,724 annotated images</li></ul><p class="bl-meta">Built with PyTorch, YOLO, PaddleOCR, Gradio</p><p class="bl-links"><a href="https://github.com/Tamanna-57/traffic-violation-ai" target="_blank" rel="noopener">Code on GitHub</a></p></li>
-              <li class="bl-item"><h4>Prakriva</h4><p class="bl-meta">Ayurvedic diet and maternal health platform, Project</p><p>Patients log meals, feedback and vitals. Doctors build diet charts with Gemini, filtered by each patient&rsquo;s pantry and allergies.</p><ul><li>8 pregnancy risks scored</li><li>0.823 ROC-AUC, gestational diabetes</li><li>780K+ recipes to draw from</li><li>Every record behind Postgres row-level security</li></ul><p class="bl-meta">Built with React, TypeScript, Flask, Supabase, XGBoost, Gemini</p></li>
-              <li class="bl-item"><h4>TerraViT</h4><p class="bl-meta">AI climate intelligence system, 2025</p><p>Climate monitoring with Vision Transformers on satellite imagery, to find environmental change and explain it.</p><ul><li>3rd Project Showcase 2.0, Global AI Summit 2025</li></ul><p class="bl-meta">Built with PyTorch, FastAPI, Next.js</p></li>
-            </ol>
-          </li>
-          <li class="bl-ch"><h3>Factory floor and hardware</h3>
-            <ol>
-              <li class="bl-item"><h4>MES and live press data</h4><p class="bl-meta">Backend and IoT, at Metal Coatings (India) Ltd, May 2026 to now</p><p>Ten-plus connected portals for the plant, and a live pipeline from the presses to the people who run them.</p><ul><li>10+ MES portals</li><li>14+ presses streaming over MQTT</li><li>30s to 6s dashboard load</li><li>eWayBill and GABA invoicing, biometric attendance, 5 QR fault stations</li></ul><p class="bl-meta">Built with MQTT, REST APIs, Google Cloud: VMs, Firestore, Firebase</p></li>
-              <li class="bl-item"><h4>GWS ERP and customer portal</h4><p class="bl-meta">For KBI&rsquo;s Alwar plant, at Lehar Technologies, Feb to Apr 2026</p><p>An ERP that tracks operations on the galvanised wire line, and a portal where customers follow their own stock and production.</p><ul><li>20+ customers on the portal, Havells among them</li><li>GWS stands for galvanised wire steel</li><li>Customers check inventory and production themselves</li></ul></li>
-              <li class="bl-item"><h4>Luma</h4><p class="bl-meta">Smart blind stick, Project</p><p>An ESP32 stick that feels for obstacles and puddles, shares its location and warns with a quiet buzz first.</p><ul><li>2 to 300 cm obstacle range</li><li>under 1s alert response</li><li>Emergency button with buzzer and vibration feedback</li></ul><p class="bl-meta">Built with ESP32, ultrasonic and rain sensors, GPS, vibration motor</p></li>
-            </ol>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -308,6 +253,61 @@
         <li class="tool" style="--i:8"><span class="mark" style="color:#4479A1"><svg aria-hidden="true" focusable="false"><use href="#ic-mysql"/></svg></span><span class="tool-name">MySQL</span></li>
         <li class="tool" style="--i:9"><span class="mark" style="color:#4285F4"><svg aria-hidden="true" focusable="false"><use href="#ic-googlecloud"/></svg></span><span class="tool-name">Google Cloud</span></li>
       </ul>
+    </section>
+
+    <section class="desk" id="work" aria-labelledby="desk-title" data-desk>
+      <span class="sec-tab" aria-hidden="true">Work</span>
+      <div class="desk-track">
+        <div class="desk-stage">
+          <canvas aria-hidden="true"></canvas>
+          <div class="desk-walker" data-desk-walker></div>
+          <div class="desk-head">
+            <h2 class="desk-title" id="desk-title">Everything I&rsquo;ve built, in one book.</h2>
+            <p class="desk-sub">Websites, models and factory software from 2024 to 2026. Open it, jump from the contents and turn the pages.</p>
+            <div class="desk-actions">
+              <button class="btn btn--amber" type="button" data-open>Open the book</button>
+              <button class="btn btn--ghost" type="button" data-list aria-controls="book-list" aria-expanded="false">Read as a list</button>
+            </div>
+          </div>
+          <p class="desk-cue" aria-hidden="true">Scroll to follow her in</p>
+          <div class="book-bar" role="toolbar" aria-label="The work book">
+            <button type="button" class="bb-btn" data-contents>Contents</button>
+            <button type="button" class="bb-btn bb-arrow" data-prev aria-label="Previous page"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+            <span class="bb-folio" data-folio aria-live="polite">Contents</span>
+            <button type="button" class="bb-btn bb-arrow" data-next aria-label="Next page"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+            <span class="bb-links" data-links></span>
+            <button type="button" class="bb-btn bb-list" data-list-bar aria-controls="book-list">As a list</button>
+            <button type="button" class="bb-btn" data-close aria-label="Close the book">Close</button>
+          </div>
+        </div>
+      </div>
+      <div class="book-list" id="book-list" tabindex="-1">
+        <h3 class="bl-title">The work book, as a list</h3>
+        <ol class="bl-chapters">
+          <li class="bl-ch"><h3>Websites</h3>
+            <ol>
+              <li class="bl-item"><h4>Khandelwal Busar Group</h4><p class="bl-meta">Website for a family of steel companies, 2026</p><p>One site for the group that rolls, galvanises, presses and welds steel for India&rsquo;s automotive, power and telecom makers.</p><ul><li>The group&rsquo;s story told as you scroll, year by year</li><li>Each company in the group, with what it makes</li><li>Scroll-driven motion built with GSAP</li></ul><p class="bl-meta">Built with Vite, GSAP</p><p class="bl-links"><a href="https://khandelwal-busar-group.vercel.app" target="_blank" rel="noopener">Visit the site</a></p></li>
+              <li class="bl-item"><h4>KBI Wires</h4><p class="bl-meta">Website revamp, at Lehar Technologies, Feb to Apr 2026</p><p>A new website for the galvanised wire business of KBI&rsquo;s plant in Alwar: steel tape, wire and strip for cable armour.</p><ul><li>A 3D intro of the wire line, with a way to skip it</li><li>On desktop, scrolling moves the page sideways through seven sections</li><li>A thin wire under the header draws itself as you go</li></ul><p class="bl-meta">Built with Vite, Three.js, GSAP</p><p class="bl-links"><a href="https://kbi-wires.vercel.app" target="_blank" rel="noopener">Visit the site</a></p></li>
+              <li class="bl-item"><h4>Metal Coatings (India) Ltd</h4><p class="bl-meta">Company website, as an SDE intern, May 2026 to now</p><p>The company site rebuilt with an interactive Three.js model, and an editor the office uses without calling a developer.</p><ul><li>Edit mode: click any text to type, change images, reorder lists</li><li>Investor filings uploaded, replaced and archived by date</li><li>Reads the annual report PDF and updates the figures after a check</li></ul><p class="bl-meta">Built with Next.js, TypeScript, Tailwind, Three.js, Google Cloud Storage</p><p class="bl-links"><a href="https://mcil-website.vercel.app" target="_blank" rel="noopener">Visit the site</a></p></li>
+              <li class="bl-item"><h4>More sites</h4><p class="bl-meta">Seven more, all live, 2024 to 2026</p><p>From a home bakery to a video-call app: smaller sites and web apps I built and put online.</p><ul><li>VectorShift, Bakes by Mom and Neuvia</li><li>Velcoris Industries and Zoomeet</li><li>Smriti and SoftMatch</li></ul><p class="bl-meta">Built with React, Next.js, Tailwind, Vercel</p><p class="bl-links"><a href="https://bakesbymom-msbw.vercel.app/" target="_blank" rel="noopener">Bakes by Mom</a> <a href="https://zoom-clone-six-wine.vercel.app/" target="_blank" rel="noopener">Zoomeet</a></p></li>
+            </ol>
+          </li>
+          <li class="bl-ch"><h3>AI and ML</h3>
+            <ol>
+              <li class="bl-item"><h4>Traffic Violation AI</h4><p class="bl-meta">Four YOLO detectors and a classifier, one dashboard, Project</p><p>Upload a photo or a video and every model runs on it: an annotated result, a summary per class and a CSV of every detection.</p><ul><li>99.8% precision, parking model</li><li>285 frames per second</li><li>92.1% mAP@50, driver monitoring</li><li>An 8-class violation detector on 6,724 annotated images</li></ul><p class="bl-meta">Built with PyTorch, YOLO, PaddleOCR, Gradio</p><p class="bl-links"><a href="https://github.com/Tamanna-57/traffic-violation-ai" target="_blank" rel="noopener">Code on GitHub</a></p></li>
+              <li class="bl-item"><h4>Prakriva</h4><p class="bl-meta">Ayurvedic diet and maternal health platform, Project</p><p>Patients log meals, feedback and vitals. Doctors build diet charts with Gemini, filtered by each patient&rsquo;s pantry and allergies.</p><ul><li>8 pregnancy risks scored</li><li>0.823 ROC-AUC, gestational diabetes</li><li>780K+ recipes to draw from</li><li>Every record behind Postgres row-level security</li></ul><p class="bl-meta">Built with React, TypeScript, Flask, Supabase, XGBoost, Gemini</p></li>
+              <li class="bl-item"><h4>TerraViT</h4><p class="bl-meta">AI climate intelligence system, 2025</p><p>Climate monitoring with Vision Transformers on satellite imagery, to find environmental change and explain it.</p><ul><li>3rd Project Showcase 2.0, Global AI Summit 2025</li></ul><p class="bl-meta">Built with PyTorch, FastAPI, Next.js</p></li>
+            </ol>
+          </li>
+          <li class="bl-ch"><h3>Factory floor and hardware</h3>
+            <ol>
+              <li class="bl-item"><h4>MES and live press data</h4><p class="bl-meta">Backend and IoT, at Metal Coatings (India) Ltd, May 2026 to now</p><p>Ten-plus connected portals for the plant, and a live pipeline from the presses to the people who run them.</p><ul><li>10+ MES portals</li><li>14+ presses streaming over MQTT</li><li>30s to 6s dashboard load</li><li>eWayBill and GABA invoicing, biometric attendance, 5 QR fault stations</li></ul><p class="bl-meta">Built with MQTT, REST APIs, Google Cloud: VMs, Firestore, Firebase</p></li>
+              <li class="bl-item"><h4>GWS ERP and customer portal</h4><p class="bl-meta">For KBI&rsquo;s Alwar plant, at Lehar Technologies, Feb to Apr 2026</p><p>An ERP that tracks operations on the galvanised wire line, and a portal where customers follow their own stock and production.</p><ul><li>20+ customers on the portal, Havells among them</li><li>GWS stands for galvanised wire steel</li><li>Customers check inventory and production themselves</li></ul></li>
+              <li class="bl-item"><h4>Luma</h4><p class="bl-meta">Smart blind stick, Project</p><p>An ESP32 stick that feels for obstacles and puddles, shares its location and warns with a quiet buzz first.</p><ul><li>2 to 300 cm obstacle range</li><li>under 1s alert response</li><li>Emergency button with buzzer and vibration feedback</li></ul><p class="bl-meta">Built with ESP32, ultrasonic and rain sensors, GPS, vibration motor</p></li>
+            </ol>
+          </li>
+        </ol>
+      </div>
     </section>
   </main>
 

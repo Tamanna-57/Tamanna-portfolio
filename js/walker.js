@@ -147,12 +147,12 @@ export function createWalker(host, { label = 'Tamanna walking' } = {}) {
       return { ...base, n: [10, 12, 0], f: [-7, 9, 0], lean: 8, tilt: 9, U: [52, 4], E: [10, 8], dy: 0 };
     }
     if (pose === 'wave') {
-      const w = t * TAU * 1.7;        // a relaxed wave, about 1.7 swings a second
+      const w = t * TAU * 1.25;       // one easy wave takes about 0.8 s
       return {
-        ...base, lean: -3 + Math.sin(w * 2) * 0.4, tilt: -4 + Math.sin(w - 0.9) * 1.6, dy: Math.sin(w * 2) * 0.35,
-        tail: 3 + Math.sin(w - 1.4) * 4,
+        ...base, lean: -2 + Math.sin(w * 2) * 0.2, tilt: -3 + Math.sin(w - 0.9) * 0.8, dy: Math.sin(w * 2) * 0.12,
+        tail: 3 + Math.sin(w - 1.4) * 1.6,
         // elbow out in front at chest height, forearm up and forward, so the hand waves clear of her face
-        U: [96 + Math.sin(w + 0.5) * 3, -2], E: [44 + Math.sin(w) * 20, 7], h: [Math.sin(w - 0.7) * 12, 0],
+        U: [96 + Math.sin(w + 0.5) * 2, -2], E: [46 + Math.sin(w) * 15, 7], h: [Math.sin(w - 0.7) * 8, 0],
       };
     }
     return base; // idle
