@@ -255,8 +255,29 @@
       </ul>
     </section>
 
-    <section class="desk" id="work" aria-labelledby="desk-title" data-desk>
-      <span class="sec-tab" aria-hidden="true">Work</span>
+    <section class="reel" id="work" aria-labelledby="reel-title" data-reel>
+      <div class="reel-track" data-track>
+        <div class="reel-stage">
+          <span class="sec-tab" aria-hidden="true">Work</span>
+          <div class="reel-head">
+            <h2 class="reel-title" id="reel-title">The work so far. <span class="dim">Pick one to open it.</span></h2>
+            <nav class="reel-filter" aria-label="Filter projects" data-filter></nav>
+          </div>
+          <div class="reel-view" data-view><ul class="reel-rail" data-rail></ul></div>
+          <div class="reel-walk" data-walk>
+            <div class="reel-girl" data-girl aria-hidden="true"></div>
+            <nav class="reel-ticks" aria-label="Jump to a project" data-ticks></nav>
+          </div>
+        </div>
+        <div data-anchors></div>
+      </div>
+      <noscript><p class="reel-nojs">The projects are listed below, and the code is on <a href="https://github.com/Tamanna-57">GitHub</a>.</p></noscript>
+    </section>
+
+    <dialog class="pj" data-pj aria-labelledby="pj-title"></dialog>
+
+    <section class="desk" id="book" aria-labelledby="desk-title" data-desk>
+      <span class="sec-tab" aria-hidden="true">Work book</span>
       <div class="desk-track">
         <div class="desk-stage">
           <canvas aria-hidden="true"></canvas>

@@ -2,6 +2,7 @@
 import { createStreet } from './street.js';
 import { createWalker } from './walker.js';
 import { createBoard } from './board.js';
+import { createReel } from './work/reel.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
@@ -134,6 +135,9 @@ function bootReveal() {
   els.forEach((el) => io.observe(el));
 }
 bootReveal();
+
+/* ------------------------------------------------ work: every project, sliding past as she walks */
+createReel(document.querySelector('[data-reel]'), document.querySelector('[data-pj]'), { reducedMotion });
 
 /* ------------------------------------------------ work: her desk and the work book, loaded as you approach */
 function bootDesk() {
