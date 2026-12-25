@@ -86,3 +86,13 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
 - **Arrival routine, on her own clock:** a beat, then she leans in and sets the chai on the desk where her hand is, waves once (a single easy swing, about 0.8 s) and the camera moves on to the work book by itself while she fades. Scrolling back into the walk undoes it (beats in `BEAT` in js/work/desk.js).
 - **Place in the page (2026-12-24):** the Work section is the last section, after Skills: the journey ends at her desk. The nav follows the page order: Journey, Expertise, Skills, Work.
 - **Smoothness:** the scene follows an eased copy of the scroll position, so wheel steps glide. One loop moves her every frame; the 3D scene redraws only when the camera or the book changes.
+
+## Iteration 7: the Work reel, every project (2026-12-25)
+- **Page order:** Journey, Expertise, Skills, Work (`#work`, the reel), Work book (`#book`, the desk from iterations 5 and 6). The nav's Work link goes to the reel.
+- **Idea:** the walk continues. Tamanna's girl walks a pavement left to right while the projects slide past right to left. Every project has a post on the pavement: hover names it, click goes to it.
+- **Reel** (`js/work/reel.js`, facts in `js/work/projects.js`): pinned with `position: sticky`, 44svh of scroll per project. It rests on each project, then slides to the next, following an eased copy of the scroll position. Script only reads the scroll; jumps are plain anchors.
+- **Cards:** min(76cqw, 175cqh) wide, 22px apart, on six quiet tints (butter, blush, sage, sky, cream, slate). A browser window and, where there is a mobile capture, a phone; both drift slightly behind the card. Name, role and an amber Open button sit below.
+- **Filters:** All, Websites and apps, AI and ML, Factory and hardware, each with its count.
+- **Opened project:** a sheet 28px from the top. The card's picture grows into it (view transition, 0.5s). Then the story, real numbers, stack, more screens and the next project. It has its own address (`#work/<id>`); Back, Escape and Close all return to the same place.
+- **Pictures:** real captures of the projects. Work with no public screen (MES, GWS ERP, Luma, PrecisionSpray) uses a drawn diagram, never a made-up screenshot.
+- **Phones, small or short screens and reduced motion:** a native swipe row with snap, no pinning. Reduced motion also drops the morph and the walk cycle.

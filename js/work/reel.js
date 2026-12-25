@@ -115,6 +115,10 @@ export function createReel(root, dialog, { reducedMotion = false } = {}) {
   function kick() { if (!raf) { raf = requestAnimationFrame((t) => { if (t - last > 200) last = t - 16; frame(t); }); } }
 
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) kick(); }, { rootMargin: '100px' }).observe(root);
+  // covers load a screen or two before the section arrives, so a jump along the row never shows blanks
+  let near = false;
+  const wake = () => { if (near) rail.querySelectorAll('img[loading]').forEach((im) => { im.loading = 'eager'; }); };
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { near = true; wake(); io.disconnect(); } }, { rootMargin: '1200px' }).observe(root);
   const onMove = () => { if (onScreen) { still = 0; kick(); } };
   addEventListener('scroll', onMove, { passive: true });
   view.addEventListener('scroll', onMove, { passive: true });
@@ -126,7 +130,7 @@ export function createReel(root, dialog, { reducedMotion = false } = {}) {
   filter.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-kind]');
     if (!a) return;
-    kind = a.dataset.kind; build();
+    kind = a.dataset.kind; build(); wake();
     if (!pinned) e.preventDefault();
   });
   ticks.addEventListener('click', (e) => {
@@ -204,7 +208,7 @@ export function createReel(root, dialog, { reducedMotion = false } = {}) {
     show(id);
   }
   function leave() {
-    if (pushed) { pushed = false; history.back(); } else { history.replaceState(null, '', '#work'); hide(); }
+    if (pushed) { pushed = false; history.back(); } else { const id = fromHash(); hide(); location.replace(`#at-${id}`); } // opened from a link: land on its post in the row
   }
   rail.addEventListener('click', (e) => { const b = e.target.closest('.pj-open'); if (b) go(b.dataset.id); });
   dialog.addEventListener('click', (e) => {
