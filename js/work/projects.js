@@ -1,6 +1,7 @@
 // Every project in the Work reel. Facts come from Tamanna's resume, the repositories' own code and
 // READMEs, or the live sites. Anything a repository says is unfinished is said here too.
 //   shots: pictures, first one is the cover. phone: a phone screenshot, if there is a good one.
+//   panel, on: the project's own colour behind its screens, and the text colour that reads on it.
 //   plate: the pictures at these positions are drawn diagrams, not screens, so they get no browser bar.
 const W = 'assets/work/', S = 'assets/screens/';
 const GH = 'https://github.com/Tamanna-57/';
@@ -9,7 +10,7 @@ export const KINDS = { all: 'All', web: 'Websites and apps', ai: 'AI and ML', fl
 
 export const PROJECTS = [
   {
-    id: 'metal-coatings', kind: 'web', tint: 'sky', title: 'Metal Coatings (India) Ltd', when: 'May 2026 to now',
+    id: 'metal-coatings', kind: 'web', panel: '#16305C', on: '#FFFCF0', title: 'Metal Coatings (India) Ltd', when: 'May 2026 to now',
     role: 'Company website, as an SDE intern',
     lede: 'The company site rebuilt with an interactive Three.js model, and an editor the office uses without calling a developer.',
     points: ['Edit mode: click any text to type, change images, reorder lists', 'Investor filings uploaded, replaced and archived by date', 'Reads the annual report PDF and updates the figures once someone has checked them'],
@@ -18,7 +19,7 @@ export const PROJECTS = [
     live: 'https://mcil-website.vercel.app', code: GH + 'Mcil-website',
   },
   {
-    id: 'traffic-violation-ai', kind: 'ai', tint: 'butter', title: 'Traffic Violation AI', when: '2026',
+    id: 'traffic-violation-ai', kind: 'ai', panel: '#F28C28', on: '#16140E', title: 'Traffic Violation AI', when: '2026',
     role: 'Four YOLO detectors and a classifier, one dashboard',
     lede: 'Upload a photo or a video and every model runs on it: an annotated result, a summary per class and a CSV of every detection.',
     numbers: [['99.8%', 'precision, parking model'], ['285', 'frames per second'], ['92.1%', 'mAP@50, driver monitoring']],
@@ -28,7 +29,7 @@ export const PROJECTS = [
     code: GH + 'traffic-violation-ai',
   },
   {
-    id: 'kbi-wires', kind: 'web', tint: 'slate', title: 'KBI Wires', when: 'Feb to Apr 2026',
+    id: 'kbi-wires', kind: 'web', panel: '#2B47B5', on: '#FFFCF0', title: 'KBI Wires', when: 'Feb to Apr 2026',
     role: 'Website revamp, at Lehar Technologies',
     lede: 'A new website for the galvanised wire business of KBI’s plant in Alwar: steel tape, wire and strip for cable armour.',
     points: ['Opens on the wire line in 3D, with a way to skip it', 'On desktop, scrolling moves the page sideways through seven sections', 'A thin wire under the header draws itself as you go'],
@@ -37,7 +38,7 @@ export const PROJECTS = [
     live: 'https://kbi-wires.vercel.app', code: GH + 'kbi-wires',
   },
   {
-    id: 'mes-press-data', kind: 'floor', tint: 'sage', title: 'MES and live press data', when: 'May 2026 to now',
+    id: 'mes-press-data', kind: 'floor', panel: '#F7D154', on: '#16140E', title: 'MES and live press data', when: 'May 2026 to now',
     role: 'Backend and IoT, at Metal Coatings (India) Ltd',
     lede: 'Ten-plus connected portals for the plant, and a live pipeline from the presses to the people who run them.',
     numbers: [['10+', 'MES portals'], ['14+', 'presses streaming over MQTT'], ['30s to 6s', 'dashboard load']],
@@ -47,7 +48,7 @@ export const PROJECTS = [
     note: 'This one runs inside the plant, so there is no public link or code.',
   },
   {
-    id: 'prakriva', kind: 'ai', tint: 'blush', title: 'Prakriva', when: '2026',
+    id: 'prakriva', kind: 'ai', panel: '#9E2257', on: '#FFFCF0', title: 'Prakriva', when: '2026',
     role: 'Ayurvedic diet and maternal health platform, team project',
     lede: 'Patients log meals, feedback and vitals. Doctors build diet charts with Gemini, filtered by each patient’s pantry and allergies.',
     numbers: [['8', 'pregnancy risks scored'], ['0.823', 'ROC-AUC, gestational diabetes'], ['780K+', 'recipes to draw from']],
@@ -57,7 +58,7 @@ export const PROJECTS = [
     live: 'https://prakriva.vercel.app',
   },
   {
-    id: 'khandelwal-busar-group', kind: 'web', tint: 'slate', title: 'Khandelwal Busar Group', when: '2026',
+    id: 'khandelwal-busar-group', kind: 'web', panel: '#1B1A17', on: '#FFFCF0', title: 'Khandelwal Busar Group', when: '2026',
     role: 'Website for a family of steel companies',
     lede: 'One site for the group that rolls, galvanises, presses and welds steel for India’s automotive, power and telecom makers.',
     points: ['The group’s story told as you scroll, year by year', 'Each company in the group, with what it makes', 'Scroll-driven motion built with GSAP'],
@@ -66,7 +67,7 @@ export const PROJECTS = [
     live: 'https://khandelwal-busar-group.vercel.app', code: GH + 'Khandelwal-Busar-Group',
   },
   {
-    id: 'refboard', kind: 'web', tint: 'sky', title: 'Refboard', when: '2026',
+    id: 'refboard', kind: 'web', panel: '#C9B2FF', on: '#16140E', title: 'Refboard', when: '2026',
     role: 'Chrome extension, open source',
     lede: 'Save the websites you admire while you browse. Refboard measures their real design values and writes a brief an AI coding agent can follow.',
     points: ['Capture a screenshot, pick one section, or record an animation', 'Reads exact colours, type, spacing, shadows and motion from the live page', 'Exports a design system, tokens and a Claude Code skill in one folder'],
@@ -75,7 +76,7 @@ export const PROJECTS = [
     code: GH + 'refboard',
   },
   {
-    id: 'smriti', kind: 'ai', tint: 'sage', title: 'Smriti', when: 'Nov to Dec 2026',
+    id: 'smriti', kind: 'ai', panel: '#12573F', on: '#FFFCF0', title: 'Smriti', when: 'Nov to Dec 2026',
     role: 'Memory companion for people with dementia, team lead',
     lede: 'Large buttons, a day read aloud and five memory games for the patient. Adherence and alerts for the family looking after them.',
     points: ['A companion chat meant to answer from the patient’s own records', 'Works in English, Hindi and Assamese, and keeps going offline', 'I led our team of four and looked after the backend, database and deployment'],
@@ -85,7 +86,7 @@ export const PROJECTS = [
     note: 'Smriti was first built by Team Design Divas for Smart India Hackathon 2026. Our course team fixed, tested, documented and deployed this version.',
   },
   {
-    id: 'zoomeet', kind: 'web', tint: 'sky', title: 'Zoomeet', when: 'Sep 2026',
+    id: 'zoomeet', kind: 'web', panel: '#1469E8', on: '#FFFCF0', title: 'Zoomeet', when: 'Sep 2026',
     role: 'Video meetings that write their own notes',
     lede: 'A Zoom-style meeting app with real peer-to-peer video. When the call ends, the summary, decisions and action items are already written.',
     points: ['Screen sharing, chat, reactions, live captions and host controls', 'Notes come from a summariser on the server, with no outside AI key', 'A searchable transcript with talk time for each speaker'],
@@ -94,7 +95,7 @@ export const PROJECTS = [
     live: 'https://zoom-clone-six-wine.vercel.app', code: GH + 'Zoom-clone',
   },
   {
-    id: 'terravit', kind: 'ai', tint: 'slate', title: 'TerraViT', when: '2025',
+    id: 'terravit', kind: 'ai', panel: '#0B1622', on: '#FFFCF0', title: 'TerraViT', when: '2025',
     role: 'AI climate intelligence system',
     lede: 'Climate monitoring with Vision Transformers on satellite imagery, to find environmental change and explain it.',
     numbers: [['3rd', 'Project Showcase 2.0, Global AI Summit 2025']],
@@ -104,7 +105,7 @@ export const PROJECTS = [
     code: GH + 'TerraViT-main',
   },
   {
-    id: 'gws-erp', kind: 'floor', tint: 'butter', title: 'GWS ERP and customer portal', when: 'Feb to Apr 2026',
+    id: 'gws-erp', kind: 'floor', panel: '#BFD7E0', on: '#16140E', title: 'GWS ERP and customer portal', when: 'Feb to Apr 2026',
     role: 'For KBI’s Alwar plant, at Lehar Technologies',
     lede: 'An ERP that tracks operations on the galvanised wire line, and a portal where customers follow their own stock and production.',
     numbers: [['20+', 'customers on the portal, Havells among them']],
@@ -114,7 +115,7 @@ export const PROJECTS = [
     note: 'This one holds customer data, so there is no public link or code.',
   },
   {
-    id: 'khandelwal-busar-industries', kind: 'web', tint: 'cream', title: 'Khandelwal Busar Industries', when: 'Mar to Dec 2026',
+    id: 'khandelwal-busar-industries', kind: 'web', panel: '#3B5566', on: '#FFFCF0', title: 'Khandelwal Busar Industries', when: 'Mar to Dec 2026',
     role: 'Company website, edited in place',
     lede: 'The website of a precision components maker in business since 1981, with products, processes, machines and certifications.',
     points: ['An admin signs in and edits text, images and listings on the page itself', 'No database: content lives in JSON files in a storage bucket', 'Runs as a container on Google Cloud Run'],
@@ -123,7 +124,7 @@ export const PROJECTS = [
     live: 'https://khandelwalbusar.com', code: GH + 'kbi-website',
   },
   {
-    id: 'vectorshift', kind: 'ai', tint: 'slate', title: 'VectorShift pipeline builder', when: 'Jul 2026',
+    id: 'vectorshift', kind: 'ai', panel: '#6B3DF5', on: '#FFFCF0', title: 'VectorShift pipeline builder', when: 'Jul 2026',
     role: 'Frontend technical assessment',
     lede: 'Drag nodes onto a canvas, wire them into an AI pipeline and check the graph against a Python backend.',
     points: ['Every node is one config object, so adding a node needs no new files', 'A connection that would make a loop turns red straight away', 'Undo, redo and saved pipelines, with 15 tests on the graph checker'],
@@ -132,7 +133,7 @@ export const PROJECTS = [
     live: 'https://vector-shift-lac.vercel.app', code: GH + 'VectorShift',
   },
   {
-    id: 'bakes-by-mom', kind: 'web', tint: 'blush', title: 'Bakes by Mom', when: 'Dec 2026',
+    id: 'bakes-by-mom', kind: 'web', panel: '#F6B8C6', on: '#16140E', title: 'Bakes by Mom', when: 'Dec 2026',
     role: 'Website and design system for a home bakery in Panipat',
     lede: 'Mom’s recipe notebook as a website: browse the cakes, then order on WhatsApp or Instagram.',
     points: ['A menu of eggless cakes and bakes with prices', 'A deck of flavour cards that deals itself as you scroll', 'Its own design system: tokens and 29 React components'],
@@ -141,7 +142,7 @@ export const PROJECTS = [
     live: 'https://bakesbymom-msbw.vercel.app', code: GH + 'Bakesbymom_',
   },
   {
-    id: 'citymonitor', kind: 'ai', tint: 'cream', title: 'CityMonitor', when: 'Apr 2026',
+    id: 'citymonitor', kind: 'ai', panel: '#12B5A0', on: '#16140E', title: 'CityMonitor', when: 'Apr 2026',
     role: 'Road damage detection for cities',
     lede: 'Photograph a road or point a live camera at it. A YOLOv8 model finds the damage, rates how bad it is and queues it for repair.',
     points: ['Detects potholes and three kinds of cracks', 'Sorts reports into high, medium and low severity', 'Trained on the public RDD-2022 road damage dataset'],
@@ -150,7 +151,7 @@ export const PROJECTS = [
     code: GH + 'AI-infrastructure-detection',
   },
   {
-    id: 'velcoris', kind: 'web', tint: 'sky', title: 'Velcoris Industries', when: 'Nov 2026',
+    id: 'velcoris', kind: 'web', panel: '#3646B4', on: '#FFFCF0', title: 'Velcoris Industries', when: 'Nov 2026',
     role: 'Website redesign prototype for a graphene maker',
     lede: 'I audited the existing site, wrote down what slowed it, then built a faster one with less text and one clear action: request a sample.',
     points: ['Home, technology, applications, media and contact pages', 'Light and dark themes, and no animation libraries', 'Enquiries are stored in Supabase behind an admin page'],
@@ -159,7 +160,7 @@ export const PROJECTS = [
     live: 'https://velcoris-industries-website.vercel.app', code: GH + 'velcoris-industries-website',
   },
   {
-    id: 'luma', kind: 'floor', tint: 'butter', title: 'Luma', when: 'Project',
+    id: 'luma', kind: 'floor', panel: '#F7C548', on: '#16140E', title: 'Luma', when: 'Project',
     role: 'Smart blind stick',
     lede: 'An ESP32 stick that feels for obstacles and puddles, shares its location and warns with a quiet buzz first.',
     numbers: [['2 to 300 cm', 'obstacle range'], ['under 1s', 'alert response']],
@@ -168,7 +169,7 @@ export const PROJECTS = [
     shots: [[W + 'luma-1.webp', 'What the stick carries']], plate: [0],
   },
   {
-    id: 'precisionspray', kind: 'ai', tint: 'sage', title: 'PrecisionSpray AI', when: 'May 2026',
+    id: 'precisionspray', kind: 'ai', panel: '#3F7A3A', on: '#FFFCF0', title: 'PrecisionSpray AI', when: 'May 2026',
     role: 'Targeted spraying for farms, early build',
     lede: 'Upload a photo of a field and get a map of where to spray, with how much pesticide that saves over spraying everything.',
     points: ['The spray map and savings engine is built and tested', 'An API and a demo page around it', 'Still to come: training the weed detector. Today a stand-in fills its place'],
@@ -177,7 +178,7 @@ export const PROJECTS = [
     code: GH + 'PrecisionSpray_ai',
   },
   {
-    id: 'softmatch', kind: 'web', tint: 'blush', title: 'SoftMatch', when: 'Jun 2026',
+    id: 'softmatch', kind: 'web', panel: '#FF5C93', on: '#16140E', title: 'SoftMatch', when: 'Jun 2026',
     role: 'Anonymous chat with relevant strangers, team project',
     lede: 'Not random strangers, relevant ones. Two people meet only when each fits what the other is looking for.',
     points: ['Matching works both ways, and says why you matched', 'Keep a profile, or chat anonymously on a temporary one', 'Live chat, with skip and a five-heart rating'],
@@ -186,7 +187,7 @@ export const PROJECTS = [
     live: 'https://soft-match-plum.vercel.app', code: GH + 'SoftMatch',
   },
   {
-    id: 'neuvia', kind: 'ai', tint: 'blush', title: 'Neuvia', when: 'Jul 2026',
+    id: 'neuvia', kind: 'ai', panel: '#D9A9A0', on: '#16140E', title: 'Neuvia', when: 'Jul 2026',
     role: 'Pregnancy care platform',
     lede: 'Risk monitoring, diet plans and reminders for expecting mothers, with a way in for patients and another for doctors.',
     points: ['Tracks vitals and flags maternal risk', 'Diet plans from a dosha estimate and a calorie calculator'],
