@@ -86,3 +86,17 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
 - **Arrival routine, on her own clock:** a beat, then she leans in and sets the chai on the desk where her hand is, waves once (a single easy swing, about 0.8 s) and the camera moves on to the work book by itself while she fades. Scrolling back into the walk undoes it (beats in `BEAT` in js/work/desk.js).
 - **Place in the page (2026-12-24):** the Work section is the last section, after Skills: the journey ends at her desk. The nav follows the page order: Journey, Expertise, Skills, Work.
 - **Smoothness:** the scene follows an eased copy of the scroll position, so wheel steps glide. One loop moves her every frame; the 3D scene redraws only when the camera or the book changes.
+
+## Iteration 7 (2026-12-25), replaced the same day
+The right-to-left reel with her walking under it. Tamanna then sent a screen recording of pleurat.com and asked for its effects and look instead, with the girl only in the footer.
+
+## Iteration 8: the Work page (2026-12-25)
+Matched to Tamanna's recording of the reference (pleurat.com/ai), with her projects, words and colours.
+- **Pages:** Work is its own page, `work.html`. The home page keeps the hero street, the wall of sites, Expertise and Skills. The 3D work book is off the page; its code is parked in `js/work/book.js`, `js/work/desk.js`, `js/work/pages.js` and `css/book.css`.
+- **Between pages** (`js/transition.js`): eight cream steps with an amber edge fall from the left (0.5s, 45ms apart), the page's name shows in the middle with an amber dot, then they climb out from the right. Links opt in with `data-to="Name"`. Skipped with reduced motion.
+- **Opening:** centred headline (clamp 40 to 96px, second line muted) that comes into focus word by word, then the ring.
+- **Ring** (`js/work/ring.js`, plain WebGL2, one pass): 16 real screens on a band turning right to left at 28px/s. Cards are 53.5% of the band's height and grow to 1.87x at both ends, where they smear and split into colour. It arrives flat and curls in 1.3s. Drag to spin, click a screen to open it, scrolling adds speed. No WebGL: a still row.
+- **Projects** (`js/work/reel.js`): pinned, 58svh of scroll each. Each full-width panel, in the project's own colour (`panel` and `on` in `projects.js`), wipes up over the last while its screens stay put. The caption blurs in; 20 dashes show the place and jump. Reduced motion and very short screens get a plain stack.
+- **Opened project:** a sheet that slides up (0.55s) and drops back. Address `#project/<id>`.
+- **What the work does:** seven rows, one proven fact for each kind of work.
+- **Footer:** amber button, her journey street with the walking girl (Work page only, since the home hero already has it), then four columns.
