@@ -443,58 +443,58 @@ a { color: inherit; }
 }
 
 /* ================================================= the Work page (work.html) */
-.wk-top { padding-top: clamp(64px, 11vh, 104px); text-align: center; }
-.wk-title { margin: 0; padding-inline: var(--inset); font-size: clamp(40px, 6.1vw, 96px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; }
+.wk-title { margin: 0; font-size: clamp(40px, 4.9vw, 80px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; }
 .wk-title .dim, .did-title .dim { color: var(--ink-3); }
-.wk-lead { margin: clamp(22px, 3vh, 32px) auto 0; padding-inline: var(--inset); max-width: 35em; font-size: var(--fs-lead); color: var(--ink-2); text-wrap: balance; }
-.wk-cta { justify-content: center; padding-inline: var(--inset); }
-@media (hover: hover) and (pointer: fine) { .wk-cta .btn:hover svg { transform: translate(-2px, 2px); } }
+.wk-lead { margin: clamp(18px, 2.6vh, 26px) 0 0; max-width: 31em; font-size: var(--fs-lead); color: var(--ink-2); text-wrap: pretty; }
 
-/* the ring: screens on a curved band, drawn by js/work/ring.js over a plain row of three */
-.ring { position: relative; height: clamp(260px, 44.7cqw, 716px); margin-top: 12px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.wk-top { container-type: inline-size; }
-.ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s linear; cursor: grab; }
-.ring canvas.is-dragging { cursor: grabbing; }
-.ring.is-on canvas { opacity: 1; }
-.ring-still { position: absolute; inset: 0; display: flex; gap: 1.4%; align-items: center; justify-content: center; }
-.ring-still img { flex: none; width: 39%; height: auto; }
-.js .ring-still { opacity: 0; animation: ring-late 0.3s linear 4s forwards; }
-.ring.is-on .ring-still { display: none; }
-@keyframes ring-late { to { opacity: 1; } }
+/* the shelf: a row of screens for each project, all on one curved wall (js/work/shelf.js draws them) */
+.shelf { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 25.5%, 400px); }
+.sh-main { min-width: 0; overflow: clip; }
+.sh-head { padding: clamp(48px, 8vh, 84px) var(--inset) clamp(28px, 5vh, 52px); }
+.sh-list { list-style: none; margin: 0; padding: 0 0 48px; }
+html:not(.js) .sh-list, html:not(.js) .sh-side { display: none; }
+.sh-nojs { margin: 0; padding: 0 var(--inset) 40px calc(var(--inset) + 18px); max-width: 44em; }
+.sh-nojs li + li { margin-top: 12px; }
+.sh { position: relative; scroll-margin-top: max(24px, calc(50svh - 260px)); }
+.sh-name { position: relative; z-index: 1; display: inline-block; margin: 0 0 0 var(--inset); max-width: calc(100% - 2 * var(--inset)); pointer-events: none; }
+.sh-name h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.3; }
+.sh-name button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; pointer-events: auto; }
+.sh-name button svg { display: inline; width: 12px; height: 12px; margin-left: 5px; color: var(--amber-2); transition: transform 0.2s var(--ease); }
+.sh-name p { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) { .sh-name button:hover svg { transform: translate(2px, -2px); } }
+/* the canvas is taller than the cards, because the wall lifts and drops them as you scroll */
+.sh-strip { --pad: 76px; position: relative; height: calc(var(--card) + 2 * var(--pad)); margin: calc(14px - var(--pad)) 0 calc(56px - var(--pad)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sh-list { container-type: inline-size; }
+.sh { --card: clamp(176px, 30cqw, 330px); }
+.sh-strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sh-strip.is-card { cursor: pointer; }
+.sh-strip.is-dragging { cursor: grabbing; }
 
-/* projects: pinned, each one wiping up over the last */
-.reel { position: relative; border-top: 1px solid var(--line); }
-.reel-stage { position: relative; }
-.reel-list { list-style: none; margin: 0; padding: 0; }
-html:not(.js) .reel-track { display: none; }
-.reel-nojs { margin: 0; padding: 40px var(--inset) 40px calc(var(--inset) + 18px); max-width: 44em; }
-.reel-nojs li + li { margin-top: 12px; }
-.rl { --head: 60px; --foot: 56px; padding-top: var(--head); }
-.rl-open { position: relative; display: block; width: 100%; height: clamp(300px, 52vw, 640px); padding: 0; border: 0; background: var(--panel); color: var(--on); font: inherit; text-align: left; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-.rl-open:focus-visible { outline: 3px solid var(--on); outline-offset: -8px; }
-.rl-mark { position: absolute; z-index: 1; left: var(--inset); top: 18px; right: var(--inset); font-size: clamp(20px, 1.9vw, 30px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.2; }
-.rl-go { position: absolute; z-index: 1; right: var(--inset); bottom: var(--inset); padding: 11px 22px; background: var(--amber); color: var(--ink); font-size: 18px; line-height: 28px; transition: background-color 160ms var(--ease); }
-@media (hover: hover) and (pointer: fine) { .rl-open:hover .rl-go { background: #FFC45F; } }
-.rl-cap { display: flex; align-items: baseline; gap: 14px; height: var(--foot); margin: 0; padding: 14px var(--inset) 0; line-height: 28px; white-space: nowrap; }
-.rl-n { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.rl-name { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; }
-.rl-role { font-size: var(--fs-sm); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
-.reel-ticks { display: none; }
-
-.reel.is-pinned .reel-track { position: relative; height: calc(100svh + (var(--n) - 1) * var(--step)); --step: 58svh; }
-.reel.is-pinned .reel-stage { position: sticky; top: 0; height: 100svh; }
-.reel.is-pinned .reel-list, .reel.is-pinned .rl { position: absolute; inset: 0; }
-.reel.is-pinned .rl { visibility: hidden; pointer-events: none; }
-.reel.is-pinned .rl.is-shown .rl-open { visibility: visible; pointer-events: auto; }
-.reel.is-pinned .rl-open { height: calc(100% - var(--foot)); will-change: clip-path; }
-.reel.is-pinned .rl-cap { opacity: 0; filter: blur(7px); transition: opacity 0.16s linear, filter 0.16s linear, visibility 0s 0.16s; max-width: calc(100% - 320px); }
-.reel.is-pinned .rl.is-on .rl-cap { visibility: visible; opacity: 1; filter: none; transition: opacity 0.4s linear 0.1s, filter 0.5s var(--ease) 0.1s; }
-.reel.is-pinned .reel-ticks { position: absolute; right: var(--inset); bottom: 8px; display: flex; width: 280px; }
-.reel-ticks a { flex: 1; padding-block: 18px; }
-.reel-ticks a::before { content: ""; display: block; height: 2px; margin-right: 3px; background: rgba(22, 20, 14, 0.24); }
-.reel-ticks a[aria-current]::before { background: var(--amber-2); }
-@media (hover: hover) and (pointer: fine) { .reel-ticks a:hover::before { background: var(--ink); } }
-.reel-at { position: absolute; left: 0; width: 1px; height: 1px; }
+.sh-side { border-left: 1px solid var(--line); }
+.sh-stick { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; max-height: 980px; }
+.scrap { position: relative; flex: 1 1 0; min-height: 0; cursor: grab; touch-action: pan-y; }
+.scrap.is-dragging { cursor: grabbing; }
+.scrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sh-index { flex: none; padding: 0 16px 22px 0; }
+.sh-index a { position: relative; display: block; padding: clamp(1px, 0.24svh, 3px) 0 clamp(1px, 0.24svh, 3px) 20px; font-size: 14px; line-height: 20px; color: var(--ink-2); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-index a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--amber); transform: scaleY(0); transition: transform 0.25s var(--ease); }
+.sh-index a[aria-current] { color: var(--ink); font-weight: 500; }
+.sh-index a[aria-current]::before { transform: none; }
+.sh-index a:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .sh-index a:hover { color: var(--ink); } }
+@media (max-height: 640px) and (min-width: 901px) { .scrap { display: none; } .sh-index { overflow-y: auto; padding-top: 22px; } }
+@media (max-width: 900px) {
+  .shelf { display: flex; flex-direction: column; }
+  .sh-main { display: contents; }
+  .sh-side { order: 1; border: 0; }
+  .sh-list { order: 2; overflow: clip; }
+  .sh-stick { position: relative; height: auto; max-height: none; }
+  .sh-index { display: none; }
+  .scrap { flex: none; height: min(66vw, 420px); margin: -8px 0 24px; }
+  .sh-head { padding-bottom: 0; }
+  .sh { --card: clamp(176px, 48cqw, 320px); }
+  .sh-strip { margin-bottom: calc(44px - var(--pad)); }
+}
 
 /* a project's screens: a browser window, a phone in front of it when there is one */
 .pj-scene { position: absolute; inset: 0; display: block; container-type: size; }
@@ -563,8 +563,6 @@ html.pj-lock { overflow: hidden; }
 @keyframes pj-dim { from { opacity: 0; } }
 
 @media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) {
-  .rl .pj-win { width: 76cqw; }
-  .rl .pj-phone { width: 21cqw; left: auto; right: 9cqw; bottom: auto; top: 50%; }
 }
 @media (max-width: 900px) {
   .pj-body { grid-template-columns: 1fr; gap: 32px; padding-block: 32px 48px; }
@@ -573,15 +571,7 @@ html.pj-lock { overflow: hidden; }
   .did-rows dt { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .wk-top { padding-top: 48px; }
   .wk-lead { font-size: 18px; }
-  .ring { height: 78cqw; margin-top: 8px; }
-  .rl { --foot: 92px; --head: 52px; }
-  .rl-cap { flex-wrap: wrap; gap: 0 10px; align-content: flex-start; }
-  .rl-role { width: 100%; }
-  .reel.is-pinned .rl-cap { max-width: none; }
-  .reel.is-pinned .reel-ticks { left: var(--inset); width: auto; bottom: 0; pointer-events: none; }
-  .reel-ticks a { padding-block: 8px; }
   .pj-win { width: 86cqw; top: 46%; }
   .pj-win.is-plate { width: 88cqw; }
   .has-phone .pj-win { left: 50%; }

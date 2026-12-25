@@ -90,7 +90,7 @@ The street's facade pastels (butter `#F2E3B6`, blush `#E9CFC5`, sage `#CBD5BE`, 
 ## Iteration 7 (2026-12-25), replaced the same day
 The right-to-left reel with her walking under it. Tamanna then sent a screen recording of pleurat.com and asked for its effects and look instead, with the girl only in the footer.
 
-## Iteration 8: the Work page (2026-12-25)
+## Iteration 8: the Work page (2026-12-25), opening, ring and pinned projects replaced by iteration 9
 Matched to Tamanna's recording of the reference (pleurat.com/ai), with her projects, words and colours.
 - **Pages:** Work is its own page, `work.html`. The home page keeps the hero street, the wall of sites, Expertise and Skills. The 3D work book is off the page; its code is parked in `js/work/book.js`, `js/work/desk.js`, `js/work/pages.js` and `css/book.css`.
 - **Between pages** (`js/transition.js`): eight cream steps with an amber edge fall from the left (0.5s, 45ms apart), the page's name shows in the middle with an amber dot, then they climb out from the right. Links opt in with `data-to="Name"`. Skipped with reduced motion.
@@ -100,3 +100,14 @@ Matched to Tamanna's recording of the reference (pleurat.com/ai), with her proje
 - **Opened project:** a sheet that slides up (0.55s) and drops back. Address `#project/<id>`.
 - **What the work does:** seven rows, one proven fact for each kind of work.
 - **Footer:** amber button, her journey street with the walking girl (Work page only, since the home hero already has it), then four columns.
+
+## Iteration 9: the curved shelf and the scrapbook (2026-12-26)
+From a screen recording Tamanna sent: a wall of project windows that bends away, with a 3D object and an index beside it. The idea is taken; the content, look and object are hers. It replaces iteration 8's ring and its pinned, wiping projects (both are in git at 4c7432a). Page transition, opened project, "What the work does" and footer are unchanged.
+- **Layout:** two columns. Left, the left-aligned headline (clamp 40 to 80px), then one row for each of the 20 projects: name (22px/500, amber arrow), role, screens. Right (25.5%, 270 to 400px), a sticky rail: the scrapbook above the index, an amber mark beside the project you are on.
+- **Shelf** (`js/work/shelf.js`, plain WebGL2): every row stands on one cylinder (radius 1.12 column widths, facing you at 27% from the left, seen from 2.3 widths away) with the eye at the middle of the window, so rows low on the screen tilt up and rows high on it tilt down. Cards fade 42% into the page as they turn away.
+- **Cards:** real screens, plus cards of facts in the project's own colour: numbers, points, what it is built with. Square corners, a hairline edge.
+- **Motion:** a row glides in from the right the first time (1.25s), then drifts right to left as it climbs the screen, up to half a column. Dragging, a sideways wheel or the arrow keys take over from the drift. The card under the pointer steps forward. Clicking opens the project.
+- **Scrapbook** (`js/work/scrapbook.js`, three.js): ring-bound, ink cover, amber spine. Name in the project's colour on the left page, its screens taped in on the right. The page turns (0.72s) to the project you are looking at and the stacks of paper grow and shrink with it. It sways with the scroll, spins by hand and comes back to face you; a click opens its project.
+- **Phones:** the scrapbook sits under the headline and leafs through by itself every 2.8s; the index is hidden.
+- **Cost:** nothing is drawn while nothing moves; pictures are let go when a row is far away.
+- **Fallbacks:** reduced motion: no glide, drift, sway or page turning. No WebGL: flat rows, no scrapbook. No JavaScript: a plain list.

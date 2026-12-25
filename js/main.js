@@ -2,8 +2,8 @@
 import { createStreet } from './street.js';
 import { createWalker } from './walker.js';
 import { createBoard } from './board.js';
-import { createReel } from './work/reel.js';
-import { PROJECTS } from './work/projects.js';
+import { createShelf } from './work/shelf.js';
+import { createDetail } from './work/detail.js';
 import { bootTransition } from './transition.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -138,18 +138,17 @@ function bootReveal() {
 }
 bootReveal();
 
-/* ------------------------------------------------ the Work page: the ring of screens, then every project */
-const projects = createReel(document.querySelector('[data-reel]'), document.querySelector('[data-pj]'), { reducedMotion });
-
-async function bootRing() {
-  const host = document.querySelector('[data-ring]');
-  if (!host || !webgl) return;
-  const { createRing } = await import('./work/ring.js');
-  // real screens only (no drawn diagrams), ordered so neighbours differ in colour
-  const list = ['metal-coatings', 'bakes-by-mom', 'zoomeet', 'traffic-violation-ai', 'softmatch', 'prakriva', 'khandelwal-busar-group', 'refboard', 'kbi-wires', 'neuvia', 'vectorshift', 'smriti', 'terravit', 'citymonitor', 'khandelwal-busar-industries', 'velcoris']
-    .map((id) => PROJECTS.find((p) => p.id === id));
-  if (await createRing(host, list, { reducedMotion, lowPower, onPick: (id) => projects.open(id) })) host.classList.add('is-on');
+/* ------------------------------------------------ the Work page: a curved shelf of projects, and the scrapbook beside it */
+const detail = createDetail(document.querySelector('[data-pj]'), { reducedMotion });
+const shelfEl = document.querySelector('[data-shelf]');
+if (shelfEl) {
+  const shelf = createShelf(shelfEl, { reducedMotion, lowPower, onOpen: (id) => detail.open(id) });
+  const host = shelfEl.querySelector('[data-scrap]');
+  if (webgl && host) {
+    import('./work/scrapbook.js')
+      .then(({ createScrapbook }) => createScrapbook(host, { reducedMotion, lowPower, shelf, onOpen: (id) => detail.open(id) }))
+      .catch((e) => console.warn('scrapbook', e));
+  }
 }
-bootRing().catch((e) => console.warn('ring', e));
 
 bootTransition({ reducedMotion });
