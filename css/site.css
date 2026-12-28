@@ -481,42 +481,6 @@ a { color: inherit; }
 @keyframes bubble { from { opacity: 0; transform: translateY(-80%) scale(0.92); } }
 .walker-hit { position: absolute; z-index: 3; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-/* ================================================= say hello */
-.hello { padding-bottom: 96px; }
-.hello-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 48px; align-items: end; }
-.hello .tools-title { font-size: clamp(38px, 4.05vw + 1px, 65px); }
-.hello .tools-sub { max-width: 32em; }
-.hello-cta .btn { cursor: pointer; }
-.hello-scene { position: relative; height: 340px; border-bottom: 1px solid var(--line); }
-.hello-girl { position: absolute; right: 46%; bottom: -12px; width: 162px; height: 260px; }
-.hello-scene .bubble { right: calc(46% + 118px); bottom: 262px; }
-.hello-scene .bubble::after { left: auto; right: 12px; border-left-width: 7px; border-right-width: 0; }
-.hello-scene .bubble.is-new { animation: bubble-in 0.35s var(--ease-enter); }
-@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
-.postbox { position: absolute; right: 12%; bottom: -5px; height: 270px; width: auto; }
-.letter { position: absolute; right: calc(12% + 45px); bottom: 172px; width: 52px; opacity: 0; }
-.letter.is-posted { animation: post 1.05s cubic-bezier(0.5, 0, 0.3, 1); }
-@keyframes post {
-  0% { opacity: 0; transform: translate(-210px, 40px) rotate(-24deg); }
-  15% { opacity: 1; }
-  60% { opacity: 1; transform: translate(0, -34px) rotate(4deg); clip-path: inset(0 0 0 0); }
-  72% { opacity: 1; transform: translate(0, -24px); clip-path: inset(0 0 0 0); }
-  100% { opacity: 1; transform: translate(0, 14px); clip-path: inset(0 0 100% 0); }
-}
-.hello-ask { margin-top: 64px; }
-.hello-ask h3 { margin: 0 0 24px; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
-.notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 36px); }
-.note {
-  position: relative; display: flex; align-items: flex-end; min-height: 158px; padding: 40px 22px 20px; background: #F2E3B6; color: var(--ink);
-  font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; text-decoration: none; text-wrap: balance;
-  transform: rotate(-1.4deg); box-shadow: 0 10px 14px -10px rgba(60, 46, 20, 0.4); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-.note::before { content: ""; position: absolute; left: 50%; top: -11px; width: 92px; height: 24px; margin-left: -46px; background: rgba(243, 180, 74, 0.55); transform: rotate(2deg); }
-.notes li:nth-child(2) .note { background: #CBD5BE; transform: rotate(1.1deg); }
-.notes li:nth-child(3) .note { background: #C9D6DC; transform: rotate(-0.7deg); }
-.notes li:nth-child(2) .note::before { transform: rotate(-4deg); }
-@media (hover: hover) and (pointer: fine) { .notes li .note:hover { transform: translateY(-6px); box-shadow: 0 20px 22px -14px rgba(60, 46, 20, 0.45); } }
-
 /* ================================================= tablets and phones */
 @media (max-width: 960px) {
   .fc-split { display: flex; flex-direction: column; align-items: stretch; }
@@ -538,7 +502,6 @@ a { color: inherit; }
   .tools { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
   .street-top { flex-direction: column-reverse; align-items: stretch; gap: 20px; padding-right: 0; }
   .stamps { padding-inline: var(--inset); }
-  .hello-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .stamps { justify-content: space-between; gap: 0; min-height: 40px; }
@@ -555,14 +518,6 @@ a { color: inherit; }
   .stk.is-slab { border-radius: 2.4cqw; }
   .stk.is-slab svg { width: 9.6cqw; height: 9.6cqw; }
   .stk.stk--mysql svg { width: 17cqw; height: 11cqw; }
-  .hello-scene { height: 270px; }
-  .hello-girl { width: 125px; height: 200px; right: 50%; bottom: -9px; }
-  .hello-scene .bubble { right: auto; left: 0; bottom: 214px; }
-  .hello-scene .bubble::after { left: 70px; right: auto; }
-  .postbox { height: 205px; right: 8%; }
-  .letter { width: 40px; right: calc(8% + 34px); bottom: 130px; }
-  .notes { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .note { min-height: 0; padding: 32px 20px 20px; font-size: 19px; }
 }
 
 /* ================================================= the Work page (work.html) */

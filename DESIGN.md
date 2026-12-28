@@ -117,5 +117,5 @@ Tamanna sent yashf.in and asked for a livelier portfolio using references from i
 - **She answers:** she stops, waves and says one line when clicked (both pages), and once by herself 1.8s after the home page opens. Speech bubbles are ink boxes, 15px/500.
 - **Journey stamps** (`js/stamps.js`): eight perforated stamps (48x56, 32x40 on phones) in the street's colours, right of the caption. Faded until she reaches the stop, then postmarked (0.45s). Clicking one hurries the street to that stop; she always walks onwards.
 - **Skills** (`js/stickers.js`): replaces the row of tiles. The same ten skills as die-cut stickers on her laptop lid, sized in cqw, slapped on one by one (75ms apart), draggable; on touch, sideways drags move a sticker and vertical ones scroll the page. Chai is the eleventh.
-- **Say hello** (`#hello`, `js/hello.js`): the last section of the home page. She waits by a red postbox; writing or copying her address posts a letter (1.05s). Three taped notes open an email with that question as the subject; each comes from a real fact (285 FPS parking model, 14+ presses, the admin-editable sites).
-- **Fallbacks:** reduced motion: no waving, walking or posting, the stamps jump. No JavaScript: stickers sit still, no stamps, email links work.
+- **Say hello** (a closing contact section with a postbox and three question notes) was built and taken out the same day at Tamanna's request; it is in git at d2147c2.
+- **Fallbacks:** reduced motion: no waving or walking, the stamps jump. No JavaScript: stickers sit still, no stamps.

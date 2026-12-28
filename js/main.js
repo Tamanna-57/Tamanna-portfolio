@@ -3,7 +3,6 @@ import { createStreet } from './street.js';
 import { createWalker } from './walker.js';
 import { createStamps } from './stamps.js';
 import { bootStickers } from './stickers.js';
-import { bootHello } from './hello.js';
 import { createBoard } from './board.js';
 import { createShelf } from './work/shelf.js';
 import { createDetail } from './work/detail.js';
@@ -180,7 +179,6 @@ function bootReveal() {
 }
 bootReveal();
 bootStickers(document.querySelector('[data-lid]'));
-bootHello(document.querySelector('[data-hello]'), { reducedMotion });
 
 /* ------------------------------------------------ the Work page: a curved shelf of projects, and the scrapbook beside it */
 const detail = createDetail(document.querySelector('[data-pj]'), { reducedMotion });
