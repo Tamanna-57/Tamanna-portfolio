@@ -42,7 +42,10 @@
       </div>
 
       <div class="street" id="journey">
-        <p class="street-read" aria-live="polite"><span class="say" data-say><span class="name" data-name>SDVM Panipat, SGMS Delhi</span><span class="role" data-role>CBSE: Class X 95%, Class XII 80%</span></span></p>
+        <div class="street-top">
+          <p class="street-read" aria-live="polite"><span class="say" data-say><span class="name" data-name>SDVM Panipat, SGMS Delhi</span><span class="role" data-role>CBSE: Class X 95%, Class XII 80%</span></span></p>
+          <ul class="stamps" data-stamps aria-label="Stops on the journey"></ul>
+        </div>
         <div class="street-view" data-street role="img" aria-label="Tamanna's journey as a little street she walks along: school at SDVM Panipat and SGMS Delhi, Bennett University for a B.Tech in CSE (AI/ML), General Secretary of the ACM Research Chapter, Media Head of the Uphoria fest, third place at the Global AI Summit 2025 for TerraViT, an SDE internship at Lehar Technologies for KBI Alwar, second place at HackSynergy 2026 and top 3 at HACKNIGHT, and an SDE internship at Metal Coatings (India) Ltd since May 2026.">
           <img class="street-still" src="assets/street-still.webp" alt="" width="2648" height="384" decoding="async" onerror="this.remove()">
           <canvas aria-hidden="true"></canvas>
@@ -241,20 +244,63 @@
 
     <section class="sec tools" id="skills" aria-labelledby="tools-title">
       <span class="sec-tab" aria-hidden="true">Skills</span>
+      <div class="tools-words">
       <h2 class="tools-title lines" id="tools-title" data-rv><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">tools</span> <span class="w" style="--i:2">I</span> <span class="dim"><span class="w" style="--i:3">build</span> <span class="w" style="--i:4">with</span></span><span class="w" style="--i:4">,</span> <span class="w" style="--i:5">every</span> <span class="w" style="--i:6">day.</span></h2>
       <p class="tools-sub">From a YOLO model in PyTorch to an MES portal on Google Cloud: the languages, frameworks and services I use most.</p>
-      <ul class="tools-grid" data-rv>
-        <li class="tool" style="--i:0"><span class="mark" style="color:#3776AB"><svg aria-hidden="true" focusable="false"><use href="#ic-python"/></svg></span><span class="tool-name">Python</span></li>
-        <li class="tool" style="--i:1"><span class="mark" style="color:#16140E"><svg aria-hidden="true" focusable="false"><use href="#ic-openjdk"/></svg></span><span class="tool-name">Java</span></li>
-        <li class="tool" style="--i:2"><span class="mark" style="color:#00599C"><svg aria-hidden="true" focusable="false"><use href="#ic-cplusplus"/></svg></span><span class="tool-name">C++</span></li>
-        <li class="tool" style="--i:3"><span class="mark" style="color:#F7DF1E"><svg aria-hidden="true" focusable="false"><use href="#ic-javascript"/></svg></span><span class="tool-name">JavaScript</span></li>
-        <li class="tool" style="--i:4"><span class="mark" style="color:#61DAFB"><svg aria-hidden="true" focusable="false"><use href="#ic-react"/></svg></span><span class="tool-name">React</span></li>
-        <li class="tool" style="--i:5"><span class="mark" style="color:#EE4C2C"><svg aria-hidden="true" focusable="false"><use href="#ic-pytorch"/></svg></span><span class="tool-name">PyTorch</span></li>
-        <li class="tool" style="--i:6"><span class="mark" style="color:#009688"><svg aria-hidden="true" focusable="false"><use href="#ic-fastapi"/></svg></span><span class="tool-name">FastAPI</span></li>
-        <li class="tool" style="--i:7"><span class="mark" style="color:#47A248"><svg aria-hidden="true" focusable="false"><use href="#ic-mongodb"/></svg></span><span class="tool-name">MongoDB</span></li>
-        <li class="tool" style="--i:8"><span class="mark" style="color:#4479A1"><svg aria-hidden="true" focusable="false"><use href="#ic-mysql"/></svg></span><span class="tool-name">MySQL</span></li>
-        <li class="tool" style="--i:9"><span class="mark" style="color:#4285F4"><svg aria-hidden="true" focusable="false"><use href="#ic-googlecloud"/></svg></span><span class="tool-name">Google Cloud</span></li>
-      </ul>
+        <p class="tools-hint">They’re stickers. <span class="by-mouse">Pick one up and move it.</span><span class="by-touch">Slide one sideways to move it.</span></p>
+      </div>
+      <div class="laptop">
+        <ul class="lid" data-lid data-rv>
+          <li class="stk stk--python is-round" style="--x:5%;--y:8%;--mx:4%;--my:4%;--r:-8deg;--i:0"><svg aria-hidden="true" focusable="false"><use href="#ic-python"/></svg><span>Python</span></li>
+          <li class="stk stk--react is-pill" style="--x:34%;--y:7%;--mx:37%;--my:5%;--r:5deg;--i:1"><svg aria-hidden="true" focusable="false"><use href="#ic-react"/></svg><span>React</span></li>
+          <li class="stk stk--mysql is-slab" style="--x:66%;--y:9%;--mx:67%;--my:19%;--r:-4deg;--i:2"><svg aria-hidden="true" focusable="false"><use href="#ic-mysql"/></svg><span>MySQL</span></li>
+          <li class="stk stk--pytorch is-pill" style="--x:4%;--y:45%;--mx:3%;--my:28%;--r:6deg;--i:3"><svg aria-hidden="true" focusable="false"><use href="#ic-pytorch"/></svg><span>PyTorch</span></li>
+          <li class="stk stk--cplusplus is-round" style="--x:34%;--y:33%;--mx:41%;--my:25%;--r:9deg;--i:4"><svg aria-hidden="true" focusable="false"><use href="#ic-cplusplus"/></svg><span>C++</span></li>
+          <li class="stk stk--googlecloud is-pill" style="--x:50%;--y:41%;--mx:4%;--my:50%;--r:-6deg;--i:5"><svg aria-hidden="true" focusable="false"><use href="#ic-googlecloud"/></svg><span>Google Cloud</span></li>
+          <li class="stk stk--javascript is-square" style="--x:80%;--y:35%;--mx:68%;--my:36%;--r:7deg;--i:6"><svg aria-hidden="true" focusable="false"><use href="#ic-javascript"/></svg><span>JavaScript</span></li>
+          <li class="stk stk--fastapi is-pill" style="--x:8%;--y:74%;--mx:52%;--my:63%;--r:-5deg;--i:7"><svg aria-hidden="true" focusable="false"><use href="#ic-fastapi"/></svg><span>FastAPI</span></li>
+          <li class="stk stk--mongodb is-slab" style="--x:36%;--y:69%;--mx:6%;--my:66%;--r:4deg;--i:8"><svg aria-hidden="true" focusable="false"><use href="#ic-mongodb"/></svg><span>MongoDB</span></li>
+          <li class="stk stk--openjdk is-round" style="--x:62%;--y:64%;--mx:42%;--my:78%;--r:-9deg;--i:9"><svg aria-hidden="true" focusable="false"><use href="#ic-openjdk"/></svg><span>Java</span></li>
+          <li class="stk stk--chai is-round" aria-hidden="true" style="--x:84%;--y:70%;--mx:72%;--my:79%;--r:10deg;--i:10"><svg viewBox="0 0 40 44"><path d="M13 9c-2-3 2-4 0-7M20 9c-2-3 2-4 0-7M27 9c-2-3 2-4 0-7" fill="none" stroke="#8B8577" stroke-width="1.600" stroke-linecap="round"/><path d="M8 13h24l-3.500 27h-17z" fill="#FBF5E8" stroke="#BFA880" stroke-width="1.200"/><path d="M9.200 20h21.600l-2.500 18.500H11.700z" fill="#E39A3B"/></svg><span>Chai</span></li>
+        </ul>
+        <span class="laptop-base" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="sec hello" id="hello" data-hello aria-labelledby="hello-title">
+      <span class="sec-tab" aria-hidden="true">Say hello</span>
+      <div class="hello-grid">
+        <div class="hello-words">
+          <h2 class="tools-title lines" id="hello-title" data-rv><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">chai</span> <span class="w" style="--i:2">is</span> <span class="w" style="--i:3">hot.</span><br><span class="dim"><span class="w" style="--i:4">Write</span> <span class="w" style="--i:5">to</span> <span class="w" style="--i:6">me.</span></span></h2>
+          <p class="tools-sub">Tell me what’s slow, manual or stuck in your business. If I don’t know the answer yet, I’ll find it, and I’ll own what I build.</p>
+          <div class="cta hello-cta">
+            <a class="btn btn--amber" href="mailto:tamannaarora9313@gmail.com">Email me <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+            <button class="btn btn--ghost" type="button" data-copy="tamannaarora9313@gmail.com">Copy my address</button>
+          </div>
+        </div>
+        <div class="hello-scene">
+          <p class="bubble" data-hello-say role="status">I’ll wait right here.</p>
+          <div class="hello-girl" data-hello-girl aria-hidden="true"></div>
+          <svg class="postbox" viewBox="0 0 120 230" aria-hidden="true">
+            <ellipse cx="60" cy="224" rx="52" ry="5" fill="#16140E" fill-opacity=".1"/>
+            <path d="M18 206h84v16H18z" fill="#2E2924"/>
+            <path d="M23 52h74v154H23z" fill="#C9583F"/><path d="M80 52h17v154H80z" fill="#AE4630"/>
+            <path d="M15 52c0-26 20-40 45-40s45 14 45 40z" fill="#D9694E"/><path d="M12 50h96v9H12z" fill="#AE4630"/>
+            <path d="M34 78h52v9H34z" fill="#2E2924"/>
+            <path d="M37 104h46v42H37z" fill="#FFFDF3"/><path d="M43 113h34M43 121h34M43 129h20" stroke="#8B8577" stroke-width="2.400"/>
+            <path d="M57 162h6v12h-6z" fill="#2E2924"/>
+          </svg>
+          <svg class="letter" data-letter viewBox="0 0 60 40" aria-hidden="true"><path d="M1 1h58v38H1z" fill="#FFFDF3" stroke="#BFA880" stroke-width="1.500"/><path d="m1 1 29 22L59 1" fill="none" stroke="#BFA880" stroke-width="1.500"/><path d="M27 18h6v6h-6z" fill="#F3B44A"/></svg>
+        </div>
+      </div>
+      <div class="hello-ask">
+        <h3>Or send me one of these</h3>
+        <ul class="notes">
+          <li><a class="note" href="mailto:tamannaarora9313@gmail.com?subject=How%20does%20a%20camera%20check%20parking%20at%20285%20frames%20a%20second%3F">How does a camera check parking at 285 frames a second?</a></li>
+          <li><a class="note" href="mailto:tamannaarora9313@gmail.com?subject=What%20do%2014%20presses%20tell%20a%20dashboard%20all%20day%3F">What do 14 presses tell a dashboard all day?</a></li>
+          <li><a class="note" href="mailto:tamannaarora9313@gmail.com?subject=Can%20my%20team%20edit%20our%20website%20without%20calling%20a%20developer%3F">Can my team edit our website without calling a developer?</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 

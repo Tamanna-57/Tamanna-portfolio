@@ -226,7 +226,7 @@ function signTexture(text, active) {
 }
 
 /* ---------------------------------------------------------------- the scene */
-export async function createStreet(canvas, { onStop, onFrame, reducedMotion, lowPower } = {}) {
+export async function createStreet(canvas, { onStop, onFrame, onFreeze, reducedMotion, lowPower } = {}) {
   if (document.fonts) await Promise.race([document.fonts.load('600 40px "General Sans"'), new Promise((r) => setTimeout(r, 1500))]);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -329,19 +329,35 @@ export async function createStreet(canvas, { onStop, onFrame, reducedMotion, low
     if (slow < 75) return;
     slow = 0; tier += 1;
     if (tier === 1) { renderer.setPixelRatio(1); renderer.shadowMap.enabled = false; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); layout(); }
-    else { frozen = true; stop(); }
+    else {
+      frozen = true; stop();
+      if (trip) { offset -= (1 - trip.e) * trip.d; trip = null; while (offset < -length) offset += length; placeTiles(); pickStop(); renderer.render(scene, camera); }
+      onFreeze && onFreeze();
+    }
   }
-  let frozen = false;
+  let frozen = false, holding = false, pace = 1, trip = null;
   function frame() {
     timer.update();
     const raw = timer.getDelta(); guard(raw);
+    if (frozen) return;
     const dt = Math.min(raw, 0.05);
-    const du = (SPEED_PX / pxPerUnit) * dt;
-    offset -= du; if (offset < -length) offset += length;
-    placeTiles(); pickStop();
-    onFrame && onFrame(dt);
+    let du;
+    if (trip) { // on her way to the stop you picked: the street hurries past, then settles
+      trip.t = Math.min(1, trip.t + Math.min(raw, 0.4) / trip.dur);
+      const e = 1 - Math.pow(1 - trip.t, 3), e0 = trip.e; trip.e = e;
+      du = (e - e0) * trip.d;
+    } else {
+      pace += ((holding ? 0 : 1) - pace) * Math.min(1, dt * 8);
+      du = (SPEED_PX / pxPerUnit) * dt * pace;
+    }
+    offset -= du; while (offset < -length) offset += length;
+    placeTiles();
+    if (!trip) pickStop();
+    else if (trip.t === 1) { trip = null; pace = 0; pickStop(); }
+    onFrame && onFrame(dt, dt ? (du * pxPerUnit) / dt / SPEED_PX : 0); // how fast she goes, 1 = a stroll
     renderer.render(scene, camera);
   }
+  const canRun = () => !reducedMotion && !lowPower && !frozen;
   function start() { if (!reducedMotion && !lowPower && !frozen && visible) renderer.setAnimationLoop(frame); }
   function stop() { renderer.setAnimationLoop(null); }
   renderer.render(scene, camera);
@@ -356,6 +372,16 @@ export async function createStreet(canvas, { onStop, onFrame, reducedMotion, low
     stops,
     geometry: geomInfo,
     setOnLayout(fn) { onLayout = fn; fn(layout()); },
+    canRun,
+    hold(on) { holding = on; },
+    // walk to a stop, always onwards; without animation the street simply shows it
+    goTo(i) {
+      if (trip ? trip.i === i : i === active) return; // she is already there
+      const d = (((stops[i].cx + offset - walkerX - stops[i].w * 0.42) % length) + length) % length;
+      if (canRun()) { trip = { i, t: 0, e: 0, d, dur: 0.7 + (d / length) * 1.5 }; return; }
+      offset -= d; while (offset < -length) offset += length;
+      placeTiles(); pickStop(); renderer.render(scene, camera);
+    },
     renderOnce() { renderer.render(scene, camera); },
     advance(px) { offset -= px / pxPerUnit; while (offset < -length) offset += length; placeTiles(); pickStop(); renderer.render(scene, camera); },
     info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
