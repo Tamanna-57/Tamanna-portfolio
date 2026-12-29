@@ -103,7 +103,7 @@ Matched to Tamanna's recording of the reference (pleurat.com/ai), with her proje
 
 ## Iteration 9: the curved shelf and the scrapbook (2026-12-26)
 From a screen recording Tamanna sent: a wall of project windows that bends away, with a 3D object and an index beside it. The idea is taken; the content, look and object are hers. It replaces iteration 8's ring and its pinned, wiping projects (both are in git at 4c7432a). Page transition, opened project, "What the work does" and footer are unchanged.
-- **Layout:** two columns. Left, the left-aligned headline (clamp 40 to 80px), then one row for each of the 20 projects: name (22px/500, amber arrow), role, screens. Right (25.5%, 270 to 400px), a sticky rail: the scrapbook above the index, an amber mark beside the project you are on.
+- **Layout:** two columns. Left, the left-aligned headline (clamp 40 to 80px), then one row for each project (14 since 2026-12-28, when Tamanna took six out): name (22px/500, amber arrow), role, screens. Right (25.5%, 270 to 400px), a sticky rail: the scrapbook above the index, an amber mark beside the project you are on.
 - **Shelf** (`js/work/shelf.js`, plain WebGL2): every row stands on one cylinder (radius 1.12 column widths, facing you at 27% from the left, seen from 2.3 widths away) with the eye at the middle of the window, so rows low on the screen tilt up and rows high on it tilt down. Cards fade 42% into the page as they turn away.
 - **Cards:** real screens, plus cards of facts in the project's own colour: numbers, points, what it is built with. Square corners, a hairline edge.
 - **Motion:** a row glides in from the right the first time (1.25s), then drifts right to left as it climbs the screen, up to half a column. Dragging, a sideways wheel or the arrow keys take over from the drift. The card under the pointer steps forward. Clicking opens the project.
@@ -111,3 +111,11 @@ From a screen recording Tamanna sent: a wall of project windows that bends away,
 - **Phones:** the scrapbook sits under the headline and leafs through by itself every 2.8s; the index is hidden.
 - **Cost:** nothing is drawn while nothing moves; pictures are let go when a row is far away.
 - **Fallbacks:** reduced motion: no glide, drift, sway or page turning. No WebGL: flat rows, no scrapbook. No JavaScript: a plain list.
+
+## Iteration 10: livelier home page (2026-12-28)
+Tamanna sent yashf.in and asked for a livelier portfolio using references from it. What works there: things behave like real objects, they answer when touched, and the contact part has a sense of humour. None of its art, words or layouts are used; each idea grows out of her own street, laptop and chai.
+- **She answers:** she stops, waves and says one line when clicked (both pages), and once by herself 1.8s after the home page opens. Speech bubbles are ink boxes, 15px/500.
+- **Journey stamps** (`js/stamps.js`): eight perforated stamps (48x56, 32x40 on phones) in the street's colours, right of the caption. Faded until she reaches the stop, then postmarked (0.45s). Clicking one hurries the street to that stop; she always walks onwards.
+- **Skills** (`js/stickers.js`): replaces the row of tiles. The same ten skills as die-cut stickers on her laptop lid, sized in cqw, slapped on one by one (75ms apart), draggable; on touch, sideways drags move a sticker and vertical ones scroll the page. Chai is the eleventh.
+- **Say hello** (a closing contact section with a postbox and three question notes) was built and taken out the same day at Tamanna's request; it is in git at d2147c2.
+- **Fallbacks:** reduced motion: no waving or walking, the stamps jump. No JavaScript: stickers sit still, no stamps.

@@ -194,7 +194,7 @@ export function createWalker(host, { label = 'Tamanna walking' } = {}) {
     head.setAttribute('transform', `translate(${L.neck.x} ${L.neck.y}) rotate(${P.tilt.toFixed(2)})`);
     tail.setAttribute('transform', `translate(-6 -2) rotate(${P.tail.toFixed(2)})`);
     setArm(armF, P.U[1], P.E[1], P.U[1] + P.E[1] + P.h[1]);
-    const waving = pose === 'wave';
+    const waving = pose === 'wave' || P.U[0] > 60; // the open hand until the arm is down again
     chai.style.display = waving || !holding ? 'none' : '';
     wave.style.display = waving ? '' : 'none';
     setArm(armN, P.U[0], P.E[0], P.U[0] + P.E[0] + P.h[0]);

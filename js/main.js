@@ -1,6 +1,8 @@
 // Boots both pages (index.html, work.html): each part starts only if its markup is there.
 import { createStreet } from './street.js';
 import { createWalker } from './walker.js';
+import { createStamps } from './stamps.js';
+import { bootStickers } from './stickers.js';
 import { createBoard } from './board.js';
 import { createShelf } from './work/shelf.js';
 import { createDetail } from './work/detail.js';
@@ -34,23 +36,62 @@ async function bootStreet() {
 
   // her stride: 68 rig units per two steps; the rig is 122 units tall
   let phase = 0, strideRate = 1.2;
-  let first = true;
-  const street = await createStreet(canvas, {
+  let first = true, street = null, stamps = null, waveUntil = 0, stayUntil = 0;
+  const stampHost = document.querySelector('[data-stamps]');
+  if (stampHost) stamps = createStamps(stampHost, { onPick(i) { waveUntil = 0; stayUntil = 0; hush(); street && street.goTo(i); if (street) stayUntil = performance.now() + 4200; } });
+
+  // click her and she stops, waves and says something
+  const box = view.parentElement;
+  const hit = document.createElement('button');
+  hit.type = 'button'; hit.className = 'walker-hit'; hit.setAttribute('aria-label', 'Say hi to Tamanna');
+  const bubble = document.createElement('p');
+  bubble.className = 'bubble walker-say'; bubble.setAttribute('role', 'status');
+  box.append(hit, bubble);
+  const LINES = ['Hi, I’m Tamanna!', 'This street is my story so far.', 'Chai first, then code.'];
+  let line = 0, hushT = 0;
+  function hush() { clearTimeout(hushT); bubble.classList.remove('is-on'); }
+  function greet() {
+    bubble.textContent = LINES[line++ % LINES.length];
+    bubble.classList.remove('is-on'); void bubble.offsetWidth; bubble.classList.add('is-on');
+    clearTimeout(hushT); hushT = setTimeout(hush, 2600);
+    if (reducedMotion) return;
+    waveUntil = performance.now() + 1700; stayUntil = waveUntil + 700;
+    if (street.canRun()) return;
+    let last = performance.now(); // the street is a still picture here, but she can still wave
+    requestAnimationFrame(function f(now) {
+      walker.draw(0, now < waveUntil ? 'wave' : 'idle', { dt: Math.min(0.05, Math.max(0, now - last) / 1000) }); last = now;
+      if (now < stayUntil) requestAnimationFrame(f);
+    });
+  }
+
+  street = await createStreet(canvas, {
     reducedMotion, lowPower,
-    onStop(stop) {
+    onStop(stop, i) {
+      if (stamps) stamps.mark(i);
       if (first) { first = false; return; } // the page already shows the first stop
       nameEl.textContent = stop.name; roleEl.textContent = stop.role;
       say.classList.remove('is-new'); void say.offsetWidth; say.classList.add('is-new');
     },
-    onFrame(dt) { phase += dt * strideRate; walker.draw(phase, 'walk'); },
+    onFreeze() { walker.draw(0, 'idle'); },
+    onFrame(dt, pace) {
+      const now = performance.now();
+      street && street.hold(now < stayUntil);
+      phase += dt * strideRate * Math.min(pace, 2.4);
+      walker.draw(phase, now < waveUntil ? 'wave' : pace > 0.12 ? 'walk' : 'idle', { dt });
+    },
   });
+  hit.addEventListener('click', greet);
+  if (stamps && !reducedMotion) setTimeout(() => { if (scrollY < 200 && !document.hidden && !line) greet(); }, 1800);
   street.setOnLayout(({ walkerLeft, groundY, pxPerUnit }) => {
     const bodyUnits = 64;                         // she stands about 64 street units tall, like a two-storey door
     const hPx = (bodyUnits / 104) * 122 * pxPerUnit;
     const wPx = hPx * (76 / 122);
     host.style.width = `${wPx.toFixed(1)}px`; host.style.height = `${hPx.toFixed(1)}px`;
-    host.style.setProperty('--wx', `${(walkerLeft - wPx * (34 / 76)).toFixed(1)}px`);
-    host.style.setProperty('--wy', `${(groundY - hPx * (116 / 122)).toFixed(1)}px`);
+    const x = walkerLeft - wPx * (34 / 76), y = groundY - hPx * (116 / 122);
+    host.style.setProperty('--wx', `${x.toFixed(1)}px`);
+    host.style.setProperty('--wy', `${y.toFixed(1)}px`);
+    hit.style.cssText = `left:${x.toFixed(1)}px;top:${(view.offsetTop + y).toFixed(1)}px;width:${wPx.toFixed(1)}px;height:${hPx.toFixed(1)}px`;
+    bubble.style.cssText = `left:${(walkerLeft + wPx * 0.3).toFixed(1)}px;top:${(view.offsetTop + y - 14).toFixed(1)}px`;
     strideRate = 58 / (68 * (hPx / 122));        // pavement px per second / stride px
     if (reducedMotion || lowPower) walker.draw(0, 'idle');
   });
@@ -137,6 +178,7 @@ function bootReveal() {
   els.forEach((el) => io.observe(el));
 }
 bootReveal();
+bootStickers(document.querySelector('[data-lid]'));
 
 /* ------------------------------------------------ the Work page: a curved shelf of projects, and the scrapbook beside it */
 const detail = createDetail(document.querySelector('[data-pj]'), { reducedMotion });
