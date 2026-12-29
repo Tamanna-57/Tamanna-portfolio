@@ -4,7 +4,7 @@ import { createWalker } from './walker.js';
 import { createStamps } from './stamps.js';
 import { bootStickers } from './stickers.js';
 import { createBoard } from './board.js';
-import { createShelf } from './work/shelf.js';
+import { createWall } from './work/wall.js';
 import { createDetail } from './work/detail.js';
 import { bootTransition } from './transition.js';
 
@@ -180,17 +180,9 @@ function bootReveal() {
 bootReveal();
 bootStickers(document.querySelector('[data-lid]'));
 
-/* ------------------------------------------------ the Work page: a curved shelf of projects, and the scrapbook beside it */
+/* ------------------------------------------------ the Work page: the wall of projects */
 const detail = createDetail(document.querySelector('[data-pj]'), { reducedMotion });
-const shelfEl = document.querySelector('[data-shelf]');
-if (shelfEl) {
-  const shelf = createShelf(shelfEl, { reducedMotion, lowPower, onOpen: (id) => detail.open(id) });
-  const host = shelfEl.querySelector('[data-scrap]');
-  if (webgl && host) {
-    import('./work/scrapbook.js')
-      .then(({ createScrapbook }) => createScrapbook(host, { reducedMotion, lowPower, shelf, onOpen: (id) => detail.open(id) }))
-      .catch((e) => console.warn('scrapbook', e));
-  }
-}
+const wallEl = document.querySelector('[data-wall]');
+if (wallEl) createWall(wallEl, { reducedMotion, lowPower, onOpen: (id) => detail.open(id) });
 
 bootTransition({ reducedMotion });
