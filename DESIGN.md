@@ -131,3 +131,11 @@ From a recording Tamanna sent and asked to match exactly in its scroll effect; t
 - **Cards** (`tools/cards/cards.js`): the real cover, the name on the project's colour, then a phone, numbers, a screen or a point, what it is built with, and a screen on a laptop.
 - **Bar:** the project you are on, a list to jump with, "Open project". A small label with role and stack follows the mouse.
 - **Fallbacks:** reduced motion: a flat wall, no fading. No WebGL: the same cards as a plain grid. No JavaScript: a list.
+
+## Iteration 12: the glass note, the films and a light wall (2026-12-29)
+From Tamanna's second recording of the same reference (labs.griflan.com). The globe on its home page is not wanted; the straight wall stays.
+- **Glass note:** a click on a project opens a pane that grows out of the mouse label (spring 260/25), follows the mouse (11 a second) and leans up to 4 degrees with its speed. A second click, Escape, or another project closes it. It flips under the label when there is no room above. The glass is drawn on the canvas: a blurred, smoked copy of what is behind it, bent at a 20px bevel. The words are real text on top.
+- **On touch and keyboard** the note docks in the window and has a "See the full project" button. With a mouse, "Open project" in the bar does that.
+- **Words** (`brief`, `proof` in `js/work/projects.js`): start with the problem in everyday language, then what it does, under 60 words; one line of proof in amber. No tool names. Facts only from the project's own data.
+- **Films:** the first card plays the real site being scrolled (`assets/reels`, 13 seconds, silent, looped). Only the project in view plays; its neighbours load ahead. No film with reduced motion or data saver. The card itself is the film's first frame. Ten projects have one; MES, Refboard, Zoomeet and Luma have no scrolling page to film.
+- **Light wall, for Tamanna to choose:** `work.html?base=beige` (paper-2) and `?base=cream` (page). Beige is the stronger one: the cream cards disappear into a cream wall. The dark wall is still the default until she picks.

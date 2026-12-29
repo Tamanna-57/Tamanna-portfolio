@@ -34,7 +34,8 @@ function room(g, w, p) {
   g.fillStyle = l; g.fillRect(0, 0, w, 300);
 }
 
-const screen = (i) => ({ srcs: (p) => [p.shots[i][0]], paint(g, w, p, [im]) { fill(g, w, p.panel); if (im) cover(g, im, 0, 0, w, 300); } });
+// the first card starts on the first frame of its film, so nothing jumps when the film begins
+const screen = (i, film) => ({ srcs: (p) => [film ? `assets/reels/${p.id}.webp` : p.shots[i][0]], paint(g, w, p, [im]) { fill(g, w, p.panel); if (im) cover(g, im, 0, 0, w, 300); } });
 // a drawn diagram keeps all of its edges
 const plate = (i) => ({ srcs: (p) => [p.shots[i][0]], paint(g, w, p, [im]) {
   room(g, w, p); if (!im) return;
@@ -97,7 +98,7 @@ const words = (pick) => ({ paint(g, w, p) {
 export function cardsOf(p) {
   const isPlate = (i) => (p.plate || []).includes(i);
   const real = p.shots.map((_, i) => i).filter((i) => !isPlate(i));
-  const first = real.length ? screen(real[0]) : plate(0);
+  const first = real.length ? screen(real[0], p.reel) : plate(0);
   const last = real.length > 1 ? laptop(real[1]) : real.length ? laptop(real[0]) : words((q) => q.lede);
   const left = [];
   if (p.phone) left.push(phone);

@@ -576,6 +576,20 @@ html:not(.js) .wl-body { display: none; }
 .wl-tag span { padding-left: 8px; }
 .wl-tag i { display: inline-block; width: 4px; height: 4px; margin: 0 7px 3px; background: var(--amber); }
 .wl-tag:not(.is-on) > div { animation-play-state: paused; }
+/* the glass note: the words only; the glass itself is drawn on the canvas, under them */
+.wl-note { position: fixed; left: 0; top: 0; z-index: 4; box-sizing: border-box; width: min(410px, 100vw - 24px); transform-origin: 0 100%; will-change: transform; visibility: hidden; color: #FFFDF5; --focus: #FFFDF5; }
+.wl-note.is-free, .wl-note:not(.is-on) { pointer-events: none; }
+.wl-note > div { padding: 24px 26px 25px; }
+.wl-note h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.wl-note p { margin: 10px 0 0; font-size: 18px; line-height: 1.42; letter-spacing: -0.005em; text-wrap: pretty; }
+.wl-note .wl-proof { margin-top: 20px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--amber-lt); }
+.wl-note button { margin-top: 18px; height: 44px; padding: 0 18px; border: 0; border-radius: 5px; background: var(--amber); color: var(--ink); font: 500 16px/1 var(--sans); cursor: pointer; }
+.wl-note.is-free button { display: none; }
+.is-flat .wl-note { border: 1px solid rgba(255, 253, 245, 0.6); border-radius: 12px; background: rgba(22, 20, 14, 0.9); }
+/* the wall on the site's cream (work.html?base=cream), to compare with the dark one */
+.wall[data-base="cream"] { background: var(--page); color: var(--ink); --focus: var(--ink); }
+.wall[data-base="beige"] { background: var(--paper-2); color: var(--ink); --focus: var(--ink); }
+.wall[data-base] .wk-title .dim, .wall[data-base] .wk-lead { color: var(--ink-2); }
 @keyframes wl-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .wl-tag > div { animation: none; } .wl-pill, .wl-menu { transition: none; } }
 
