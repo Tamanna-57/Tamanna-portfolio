@@ -101,7 +101,7 @@ Matched to Tamanna's recording of the reference (pleurat.com/ai), with her proje
 - **What the work does:** seven rows, one proven fact for each kind of work.
 - **Footer:** amber button, her journey street with the walking girl (Work page only, since the home hero already has it), then four columns.
 
-## Iteration 9: the curved shelf and the scrapbook (2026-12-26)
+## Iteration 9: the curved shelf and the scrapbook (2026-12-26), replaced by iteration 11
 From a screen recording Tamanna sent: a wall of project windows that bends away, with a 3D object and an index beside it. The idea is taken; the content, look and object are hers. It replaces iteration 8's ring and its pinned, wiping projects (both are in git at 4c7432a). Page transition, opened project, "What the work does" and footer are unchanged.
 - **Layout:** two columns. Left, the left-aligned headline (clamp 40 to 80px), then one row for each project (14 since 2026-12-28, when Tamanna took six out): name (22px/500, amber arrow), role, screens. Right (25.5%, 270 to 400px), a sticky rail: the scrapbook above the index, an amber mark beside the project you are on.
 - **Shelf** (`js/work/shelf.js`, plain WebGL2): every row stands on one cylinder (radius 1.12 column widths, facing you at 27% from the left, seen from 2.3 widths away) with the eye at the middle of the window, so rows low on the screen tilt up and rows high on it tilt down. Cards fade 42% into the page as they turn away.
@@ -119,3 +119,11 @@ Tamanna sent yashf.in and asked for a livelier portfolio using references from i
 - **Skills** (`js/stickers.js`): replaces the row of tiles. The same ten skills as die-cut stickers on her laptop lid, sized in cqw, slapped on one by one (75ms apart), draggable; on touch, sideways drags move a sticker and vertical ones scroll the page. Chai is the eleventh.
 - **Say hello** (a closing contact section with a postbox and three question notes) was built and taken out the same day at Tamanna's request; it is in git at d2147c2.
 - **Fallbacks:** reduced motion: no waving or walking, the stamps jump. No JavaScript: stickers sit still, no stamps.
+
+## Iteration 11: the Work wall (2026-12-29)
+From a recording Tamanna sent and asked to match exactly in its scroll effect; the cards, words and projects are hers. The shelf and the 3D scrapbook are gone (in git at 193336b).
+- **Layout:** full-width, on ink. Each project is two rows of three cards: wide, square, square, then square, square, wide. A third of a window of empty wall between projects. Phones: wide, two, two, wide.
+- **Scroll** (`js/work/wall.js`, plain WebGL2): flat in the middle of the window. Below 56% of it the wall bends towards you, so cards flare and stand up to 3% of the width further apart; as they rise they close up; near the top they shrink back and fade to 10%. Everything comes from a card's place in the window, so scrolling back runs it in reverse. The wall glides after the page's scroll; it never sets it.
+- **Cards** (`js/work/cards.js`): the real cover, the name on the project's colour, then a phone, numbers, a screen or a point, what it is built with, and a screen on a laptop.
+- **Bar:** the project you are on, a list to jump with, "Open project". A small label with role and stack follows the mouse.
+- **Fallbacks:** reduced motion: a flat wall, no fading. No WebGL: the same cards as a plain grid. No JavaScript: a list.

@@ -27,14 +27,21 @@
   </header>
 
   <main>
-    <section class="shelf" id="projects" aria-labelledby="wk-title" data-shelf>
-      <div class="sh-main">
-        <header class="sh-head">
+    <section class="wall" id="projects" aria-labelledby="wk-title" data-wall>
+      <header class="wl-head">
           <h1 class="wk-title lines" id="wk-title" data-rv><span class="w" style="--i:0">Websites,</span> <span class="w" style="--i:1">models</span><br><span class="dim"><span class="w" style="--i:2">and</span> <span class="w" style="--i:3">factory</span> <span class="w" style="--i:4">floors.</span></span></h1>
           <p class="wk-lead">Fourteen projects: sites for real companies, AI models, and the software and hardware behind the machines.</p>
-        </header>
-        <ol class="sh-list" data-list></ol>
-        <noscript><ul class="sh-nojs">
+      </header>
+      <div class="wl-body">
+        <div class="wl-bar"><div class="wl-pill" data-pill inert>
+          <button type="button" class="wl-pick" data-pick aria-expanded="false" aria-controls="wl-menu"><span class="wl-now" data-now></span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button type="button" class="wl-open" data-open>Open project</button>
+          <ul class="wl-menu" id="wl-menu" data-menu></ul>
+        </div></div>
+        <div class="wl-stage" data-stage aria-hidden="true"><canvas></canvas></div>
+        <ol class="wl-list" data-list></ol>
+      </div>
+      <noscript><ul class="wl-nojs">
         <li><b>Metal Coatings (India) Ltd</b>. Company website, as an SDE intern. The company site rebuilt with an interactive Three.js model, and an editor the office uses without calling a developer. <a href="https://mcil-website.vercel.app">Visit</a></li>
         <li><b>Traffic Violation AI</b>. Four YOLO detectors and a classifier, one dashboard. Upload a photo or a video and every model runs on it: an annotated result, a summary per class and a CSV of every detection.</li>
         <li><b>KBI Wires</b>. Website revamp, at Lehar Technologies. A new website for the galvanised wire business of KBI’s plant in Alwar: steel tape, wire and strip for cable armour. <a href="https://kbi-wires.vercel.app">Visit</a></li>
@@ -50,13 +57,7 @@
         <li><b>Velcoris Industries</b>. Website redesign prototype for a graphene maker. I audited the existing site, wrote down what slowed it, then built a faster one with less text and one clear action: request a sample. <a href="https://velcoris-industries-website.vercel.app">Visit</a></li>
         <li><b>Luma</b>. Smart blind stick. An ESP32 stick that feels for obstacles and puddles, shares its location and warns with a quiet buzz first.</li>
       </ul></noscript>
-      </div>
-      <aside class="sh-side">
-        <div class="sh-stick">
-          <div class="scrap" data-scrap aria-hidden="true"><canvas></canvas></div>
-          <nav class="sh-index" aria-label="Projects" data-index></nav>
-        </div>
-      </aside>
+      <div class="wl-tag" data-tag aria-hidden="true"><div></div></div>
     </section>
 
     <section class="did" id="did" aria-labelledby="did-title">
