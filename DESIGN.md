@@ -123,7 +123,11 @@ Tamanna sent yashf.in and asked for a livelier portfolio using references from i
 ## Iteration 11: the Work wall (2026-12-29)
 From a recording Tamanna sent and asked to match exactly in its scroll effect; the cards, words and projects are hers. The shelf and the 3D scrapbook are gone (in git at 193336b).
 - **Layout:** full-width, on ink. Each project is two rows of three cards: wide, square, square, then square, square, wide. A third of a window of empty wall between projects. Phones: wide, two, two, wide.
-- **Scroll** (`js/work/wall.js`, plain WebGL2): flat in the middle of the window. Below 56% of it the wall bends towards you, so cards flare and stand up to 3% of the width further apart; as they rise they close up; near the top they shrink back and fade to 10%. Everything comes from a card's place in the window, so scrolling back runs it in reverse. The wall glides after the page's scroll; it never sets it.
-- **Cards** (`js/work/cards.js`): the real cover, the name on the project's colour, then a phone, numbers, a screen or a point, what it is built with, and a screen on a laptop.
+- **Scroll** (`js/work/wall.js`, plain WebGL2), corrected the same day after Tamanna found the first version laggy and the reference was studied running: the bend comes from speed, not from place.
+  - The wall glides after the page's scroll (6.4 a second, 13 on touch). How far it trails is its speed; a third of a window counts as full.
+  - At full speed the foot of the window grows 20% and cards there stand 25% further from the middle. It opens at 9 a second and closes at 3.5. At rest everything is flat.
+  - A project leaves once its last row passes the middle: it fades to nothing and shrinks up to 10%.
+- **Smoothness rules:** nothing is painted, decoded or measured while scrolling. Cards are baked pictures (`node tools/cards/bake.mjs` after changing a project or its screens), decoded off the main thread, handed over one a frame, four projects ahead. If frames run slow it draws fewer pixels, not fewer frames. No backdrop blur over the canvas.
+- **Cards** (`tools/cards/cards.js`): the real cover, the name on the project's colour, then a phone, numbers, a screen or a point, what it is built with, and a screen on a laptop.
 - **Bar:** the project you are on, a list to jump with, "Open project". A small label with role and stack follows the mouse.
 - **Fallbacks:** reduced motion: a flat wall, no fading. No WebGL: the same cards as a plain grid. No JavaScript: a list.

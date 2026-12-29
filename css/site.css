@@ -543,8 +543,8 @@ a { color: inherit; }
 /* no WebGL: the same cards, lying flat */
 .is-flat .wl-stage { display: none; }
 .is-flat .wl { display: flex; flex-wrap: wrap; align-content: start; gap: 0.95vw; height: auto; padding-inline: 3.4vw; }
-.is-flat .wl canvas { flex: 1 1 24%; min-width: 0; border-radius: 7px; }
-.is-flat .wl canvas:nth-of-type(1), .is-flat .wl canvas:nth-of-type(6) { flex: 1.56 1 40%; }
+.is-flat .wl img { height: auto; aspect-ratio: 1; object-fit: cover; flex: 1 1 24%; min-width: 0; border-radius: 7px; }
+.is-flat .wl img:nth-of-type(1), .is-flat .wl img:nth-of-type(6) { aspect-ratio: 1.56; flex: 1.56 1 40%; }
 html:not(.js) .wl-body { display: none; }
 .wl-nojs { margin: 0; padding: 0 calc(var(--frame) + var(--inset)) 64px; list-style: none; max-width: 60em; }
 .wl-nojs li + li { margin-top: 12px; }
@@ -552,7 +552,7 @@ html:not(.js) .wl-body { display: none; }
 
 /* the bar at the top of the wall */
 .wl-bar { position: fixed; left: 0; right: 0; top: 14px; z-index: 3; height: 0; display: flex; justify-content: center; }
-.wl-pill { position: relative; display: flex; align-self: flex-start; padding: 5px; gap: 5px; border: 1px solid rgba(255, 252, 240, 0.18); border-radius: 9px; background: rgba(22, 20, 14, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transform: translateY(-70px); transition: transform 0.45s var(--ease), opacity 0.25s; }
+.wl-pill { position: relative; display: flex; align-self: flex-start; padding: 5px; gap: 5px; border: 1px solid rgba(255, 252, 240, 0.18); border-radius: 9px; background: rgba(22, 20, 14, 0.96); opacity: 0; transform: translateY(-70px); transition: transform 0.45s var(--ease), opacity 0.25s; }
 .wl-pill.is-on { opacity: 1; transform: none; }
 .wl-pill button { height: 38px; border: 0; border-radius: 5px; font: 500 15px/1 var(--sans); cursor: pointer; }
 .wl-pick { display: flex; align-items: center; gap: 12px; width: min(268px, 56vw); padding: 0 12px; background: transparent; color: var(--page); text-align: left; }
@@ -570,7 +570,7 @@ html:not(.js) .wl-body { display: none; }
 @media (hover: hover) and (pointer: fine) { .wl-menu a:hover { color: var(--page); background: rgba(255, 252, 240, 0.1); } .wl-open:hover { background: var(--amber-lt); } }
 
 /* what a project is and is made of, running through a small label beside the mouse */
-.wl-tag { position: fixed; left: 0; top: 0; z-index: 4; width: 186px; overflow: hidden; border: 1px solid rgba(255, 252, 240, 0.4); border-radius: 5px; background: rgba(22, 20, 14, 0.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--page); font-size: 13px; line-height: 28px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.wl-tag { will-change: transform; position: fixed; left: 0; top: 0; z-index: 4; width: 186px; overflow: hidden; border: 1px solid rgba(255, 252, 240, 0.4); border-radius: 5px; background: rgba(22, 20, 14, 0.92); color: var(--page); font-size: 13px; line-height: 28px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 .wl-tag.is-on { opacity: 1; }
 .wl-tag > div { display: inline-flex; animation: wl-run var(--run, 9s) linear infinite; }
 .wl-tag span { padding-left: 8px; }

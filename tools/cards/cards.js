@@ -1,6 +1,6 @@
 // The six cards that stand for a project on the Work wall: its real screens, and cards drawn in the
 // project's own colour (name, numbers, what it is built with). Everything is painted on a canvas, on
-// a card 300 units tall, so the wall can bend it.
+// a card 300 units tall, so the wall can bend it. Baked to assets/cards by tools/cards/bake.mjs.
 const INK = '#16140E', CREAM = '#FFFCF0';
 export const WIDE = 1.56, SQ = 1;
 
